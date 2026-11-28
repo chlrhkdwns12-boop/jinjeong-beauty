@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F3EC">
+<title>진정뷰티 · JINJEONG BEAUTY</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F6F1E8'/%3E%3Cpath d='M32 12c-7 9-9 18-9 25 0 7 4 11 9 11s9-4 9-11c0-7-2-16-9-25z' fill='%235B2230'/%3E%3C/svg%3E">
+<!-- PWA: 홈 화면에 앱으로 설치 -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="진정뷰티">
+<style>
+/* ── 서체: 카페24 써라운드 (사랑스러운 젤리 라운드)
+   제목·큰글씨는 써라운드, 본문은 써라운드 에어 두 서체를 씁니다.
+   앱 안에 파일로 넣어 두어 인터넷 없이도 같은 모양으로 열립니다. */
+@font-face{font-family:"Cafe24Ssurround";font-style:normal;font-weight:400;font-display:swap;
+  src:url("./fonts/Cafe24Ssurround.woff2") format("woff2")}
+@font-face{font-family:"Cafe24Ssurround";font-style:normal;font-weight:700;font-display:swap;
+  src:url("./fonts/Cafe24Ssurround.woff2") format("woff2")}
+@font-face{font-family:"Cafe24SsurroundAir";font-style:normal;font-weight:400;font-display:swap;
+  src:url("./fonts/Cafe24SsurroundAir.woff2") format("woff2")}
+
+/* ─────────────────────────────────────────────
+   진정뷰티 JINJEONG BEAUTY — design tokens
+   ───────────────────────────────────────────── */
+:root{
+  --paper:#F6F1E8;
+  --paper-2:#FBF7F0;
+  --card:#FFFDF9;
+  --ink:#241C18;
+  --ink-2:#5B4F47;
+  --muted:#8E8175;
+  --muted-2:#A79A8C;
+  --line:rgba(58,44,36,.12);
+  --line-soft:rgba(58,44,36,.07);
+  --champagne:#C6A86B;
+  --champagne-2:#E7D7B7;
+  --champagne-3:#F2E8D4;
+  --burgundy:#5B2230;
+  --burgundy-2:#7A3444;
+  --blush:#E9D5CC;
+  /* 두 서체에 없는 글자(사주 한자, —, →)는 뒤의 기기 기본 서체가 이어서 그립니다 */
+  --round:"Cafe24SsurroundAir","Cafe24Ssurround","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --serif:"Cafe24Ssurround","Cafe24SsurroundAir","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --sans:"Cafe24SsurroundAir","Cafe24Ssurround","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background:#E9E1D4;
+  display:flex;justify-content:center;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-size:14px;line-height:1.5;
+}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+
+#app{
+  position:relative;width:100%;max-width:430px;height:100vh;height:100dvh;
+  overflow:hidden;display:flex;flex-direction:column;
+  background:
+    radial-gradient(120% 60% at 12% -8%, #FFFCF6 0%, rgba(255,252,246,0) 60%),
+    radial-gradient(90% 45% at 100% 4%, #F3E8D7 0%, rgba(243,232,215,0) 60%),
+    linear-gradient(180deg,#F8F3EA 0%, var(--paper) 42%, #F4EEE4 100%);
+}
+/* plaster grain */
+#app::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+}
+main{
+  position:relative;z-index:1;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+}
+main::-webkit-scrollbar{display:none}
+
+/* ── screens ── */
+.screen{display:none;padding:22px 20px 36px;min-height:100%}
+.screen.is-active{display:block}
+.screen.is-active .rise{animation:rise .55s cubic-bezier(.2,.75,.25,1) both}
+.screen.is-active .rise:nth-child(2){animation-delay:.04s}
+.screen.is-active .rise:nth-child(3){animation-delay:.08s}
+.screen.is-active .rise:nth-child(4){animation-delay:.12s}
+.screen.is-active .rise:nth-child(5){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ── type ── */
+.eyebrow{
+  font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted-2);
+  font-weight:600;margin:0;
+}
+.eyebrow--warm{color:#A98F5E}
+.serif{font-family:var(--serif)}
+h1,h2,h3,h4,p{margin:0}
+.screen-head{margin-bottom:20px}
+.screen-head .idx{
+  display:flex;align-items:center;gap:8px;margin-bottom:12px;
+}
+.screen-head .idx span{font-size:9px;letter-spacing:.3em;color:var(--muted-2);font-weight:600}
+.screen-head .idx i{display:block;width:18px;height:1px;background:var(--line);font-style:normal}
+.screen-title{
+  font-family:var(--serif);font-size:26px;line-height:1.28;font-weight:700;
+  letter-spacing:-.015em;color:var(--ink);
+}
+.screen-desc{margin-top:8px;font-size:12.5px;line-height:1.62;color:var(--muted);letter-spacing:-.01em}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin:26px 0 13px}
+.section-title{font-family:var(--serif);font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.section-note{font-size:10px;letter-spacing:.14em;color:var(--muted-2);text-transform:uppercase}
+
+/* ── home brand ── */
+.home-top{padding:8px 2px 20px;text-align:center;position:relative}
+.brand-kicker{
+  display:inline-flex;align-items:center;gap:7px;font-size:8.5px;letter-spacing:.26em;
+  color:var(--muted);text-transform:uppercase;font-weight:600;margin-bottom:14px;
+}
+.brand-kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--champagne);display:block}
+.brand{
+  font-family:var(--serif);font-size:34px;font-weight:700;letter-spacing:.08em;
+  margin-left:.1em;line-height:1.1;
+}
+.brand-latin{
+  margin-top:10px;font-size:8.5px;letter-spacing:.52em;color:var(--muted-2);
+  text-transform:uppercase;margin-left:.52em;font-weight:500;
+}
+.brand-rule{
+  width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--champagne),transparent);
+  margin:16px auto 0;
+}
+
+/* ── hero ── */
+.hero{
+  position:relative;overflow:hidden;border-radius:22px;
+  padding:22px 22px 24px;min-height:292px;
+  background:
+    radial-gradient(80% 90% at 96% 100%, #EADBC3 0%, rgba(234,219,195,0) 62%),
+    radial-gradient(60% 60% at 0% 0%, #FFFCF7 0%, rgba(255,252,247,0) 70%),
+    linear-gradient(155deg,#FBF4E8 0%,#F3E6D2 58%,#EBDCC6 100%);
+  border:1px solid rgba(198,168,107,.22);
+  box-shadow:0 22px 44px -34px rgba(91,34,48,.5), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.hero-title{
+  font-family:var(--serif);font-size:27px;line-height:1.34;font-weight:700;
+  letter-spacing:-.025em;margin:13px 0 0;position:relative;z-index:2;
+}
+.hero-desc{
+  margin-top:11px;font-size:11.8px;line-height:1.68;color:#6E6053;letter-spacing:-.01em;
+  position:relative;z-index:2;
+}
+.hero .cta{margin-top:18px}
+.hero-note{margin-top:10px;font-size:9px;line-height:1.55;color:#8B7A66;letter-spacing:-.005em;
+  position:relative;z-index:2;max-width:100px;word-break:keep-all}
+.hero-fan{position:absolute;right:5px;bottom:-14px;width:186px;height:152px;z-index:1;pointer-events:none;
+  transform-origin:100% 100%}
+/* 화면이 좁아지면 손톱 그림을 살짝 줄여 아래 캡션 자리를 비웁니다 (캡션·그림 겹침 0) */
+@media (max-width:375px){.hero-fan{transform:scale(.8)}}
+@media (max-width:349px){.hero-fan{transform:scale(.7)}}
+.hero-orbit{
+  position:absolute;right:14px;top:66px;width:132px;height:132px;border-radius:50%;
+  border:1px solid rgba(198,168,107,.4);z-index:0;
+}
+.hero-orbit::after{
+  content:"";position:absolute;right:-3px;top:44px;width:6px;height:6px;border-radius:50%;
+  background:var(--champagne);box-shadow:0 0 0 4px rgba(198,168,107,.14);
+}
+.cta{
+  display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;
+  background:var(--ink);color:#FCF7EB;padding:12px 18px;font-size:12px;font-weight:600;
+  letter-spacing:.02em;box-shadow:0 12px 22px -14px rgba(36,28,24,.9);
+  transition:transform .18s ease, box-shadow .18s ease;
+}
+.cta:active{transform:scale(.97)}
+.cta .arw{display:inline-flex;align-items:center;line-height:0;color:var(--champagne-2)}
+.cta .arw svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transform:translateY(-.5px)}
+.cta--ghost{background:transparent;color:var(--ink);border:1px solid rgba(36,28,24,.22);box-shadow:none}
+.cta--burgundy{background:var(--burgundy);box-shadow:0 12px 22px -14px rgba(91,34,48,.9)}
+.cta--sm{padding:9px 14px;font-size:11px}
+
+/* ── quick grid ── */
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.qcard{
+  text-align:left;position:relative;overflow:hidden;background:var(--card);
+  border:1px solid var(--line-soft);border-radius:17px;padding:15px 14px 14px;
+  box-shadow:0 14px 26px -24px rgba(58,44,36,.7);
+  transition:transform .16s ease, box-shadow .2s ease;
+}
+.qcard:active{transform:scale(.985)}
+.qcard .qi{
+  width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(198,168,107,.35);background:#FBF5E9;margin-bottom:11px;
+}
+.qcard .qi svg{width:15px;height:15px;stroke:var(--burgundy);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.qcard h3{font-size:12.8px;font-weight:600;letter-spacing:-.01em;margin-bottom:3px}
+.qcard p{font-size:10.5px;color:var(--muted);line-height:1.45}
+.qcard .qnum{
+  position:absolute;right:12px;top:13px;font-size:8px;letter-spacing:.12em;color:var(--muted-2);
+  font-family:var(--serif);
+}
+
+/* ── horizontal picks ── */
+.hscroll{
+  display:flex;gap:11px;overflow-x:auto;overflow-y:hidden;padding:2px 20px 6px;margin:0 -20px;
+  scroll-snap-type:x proximity;scrollbar-width:none;
+}
+.hscroll::-webkit-scrollbar{display:none}
+.pick{
+  flex:0 0 132px;scroll-snap-align:start;text-align:left;background:transparent;border:0;padding:0;
+}
+.pick .sw{display:block;height:104px;border-radius:15px;position:relative;overflow:hidden;border:1px solid rgba(58,44,36,.08)}
+.pick .sw .nailsm{position:absolute;right:8px;bottom:9px;width:40px;height:69px;opacity:.9}
+.pick h4{font-size:11.8px;font-weight:600;margin:9px 0 2px;letter-spacing:-.01em}
+.pick p{font-size:9.5px;color:var(--muted);letter-spacing:.02em}
+
+/* ── shop stamp ── */
+.shop{
+  margin-top:30px;padding-top:20px;border-top:1px solid var(--line-soft);
+  display:flex;align-items:center;gap:14px;
+}
+.stamp{
+  flex:0 0 auto;width:78px;height:52px;border:1px solid rgba(91,34,48,.42);border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  color:var(--burgundy);transform:rotate(-4deg);
+}
+.stamp b{font-family:var(--serif);font-size:12.5px;font-weight:500;letter-spacing:.14em;margin-left:.14em}
+.stamp span{font-size:7px;letter-spacing:.16em;opacity:.8}
+.shop dl{margin:0;font-size:10.5px;color:var(--muted);line-height:1.62}
+.shop dl b{color:var(--ink-2);font-weight:600}
+.shop .handle{color:var(--burgundy);font-weight:600;letter-spacing:.02em}
+
+/* ── cards / generic ── */
+.card{
+  background:var(--card);border:1px solid var(--line-soft);border-radius:18px;
+  box-shadow:0 18px 30px -28px rgba(58,44,36,.8);
+}
+.pad{padding:16px}
+.hint{font-size:10px;color:var(--muted-2);line-height:1.6;letter-spacing:-.005em}
+
+/* ── capture ── */
+.capture-card{padding:14px}
+.frame{
+  position:relative;border-radius:15px;overflow:hidden;
+  border:1px dashed rgba(91,34,48,.28);
+  background:
+    radial-gradient(70% 70% at 50% 30%, #FFFCF6 0%, rgba(255,252,246,0) 70%),
+    linear-gradient(160deg,#FBF6EC,#F4EBDD);
+  min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  padding:18px;text-align:center;
+}
+.frame .cam{
+  width:38px;height:38px;border-radius:50%;border:1px solid rgba(198,168,107,.5);
+  display:flex;align-items:center;justify-content:center;background:#FFFDF8;
+}
+.frame .cam svg{width:18px;height:18px;stroke:var(--burgundy);fill:none;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.frame .ft{font-size:12px;font-weight:600;letter-spacing:-.01em}
+.frame .fs{font-size:10px;color:var(--muted);line-height:1.5}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame.has-photo{border-style:solid;border-color:rgba(58,44,36,.12);min-height:172px}
+.frame.has-photo .cam,.frame.has-photo .ft,.frame.has-photo .fs{display:none}
+.frame .scan{position:absolute;left:0;right:0;height:34%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(198,168,107,0),rgba(198,168,107,.22),rgba(198,168,107,0));
+  animation:scan 2.4s ease-in-out infinite;display:none}
+.frame.is-scanning .scan{display:block}
+@keyframes scan{0%{top:-34%}100%{top:100%}}
+.cap-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.cap-btn{
+  display:flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;
+  border:1px solid var(--line);background:#FFFDF9;padding:11px 8px;font-size:11.5px;font-weight:600;
+  color:var(--ink-2);transition:background .16s ease,transform .16s ease;
+}
+.cap-btn:active{transform:scale(.98);background:#F8F1E5}
+.cap-btn svg{width:15px;height:15px;stroke:var(--burgundy);fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.preset-row{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.preset-row .lbl{font-size:9.5px;letter-spacing:.16em;color:var(--muted-2);text-transform:uppercase;margin-right:2px}
+.preset{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;
+  border-radius:999px;padding:6px 10px 6px 6px;font-size:10.5px;color:var(--ink-2);
+  transition:border-color .16s,background .16s;
+}
+.preset i{width:16px;height:16px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(58,44,36,.1)}
+.preset:active,.preset.is-on{background:#F7EFE1;border-color:rgba(198,168,107,.6)}
+
+/* scanning status */
+.status{
+  display:none;align-items:center;gap:10px;margin-top:11px;padding:11px 13px;border-radius:12px;
+  background:#FBF5E9;border:1px solid rgba(198,168,107,.28);
+}
+.status.is-on{display:flex}
+.status .bar{flex:1;height:2px;background:rgba(58,44,36,.1);border-radius:2px;overflow:hidden}
+.status .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--champagne),var(--burgundy));transition:width 1.1s ease}
+.status .st{font-size:10.5px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.status .st b{color:var(--burgundy)}
+
+/* ── tabs (season) ── */
+.season-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:20px;
+  background:#F1E9DC;border:1px solid var(--line-soft);padding:4px;border-radius:13px}
+.season-tabs button{
+  border:0;background:transparent;border-radius:10px;padding:9px 2px;font-size:11px;color:#7E7064;
+  letter-spacing:-.01em;transition:all .2s ease;font-weight:500;
+}
+.season-tabs button .k{display:block;font-size:8px;letter-spacing:.1em;color:var(--muted-2);margin-top:2px}
+.season-tabs button.is-active{background:var(--card);color:var(--burgundy);box-shadow:0 4px 10px -6px rgba(58,44,36,.5);font-weight:700}
+.season-tabs button.is-active .k{color:var(--champagne)}
+
+/* ── season result ── */
+.result{margin-top:14px;padding:20px 18px;position:relative;overflow:hidden}
+.sdot{
+  position:absolute;right:18px;top:18px;width:46px;height:46px;border-radius:50%;
+  box-shadow:0 0 0 1px rgba(255,255,255,.9), 0 0 0 2px rgba(198,168,107,.45), 0 8px 18px -12px rgba(58,44,36,.9);
+}
+.result .alias{font-size:8.5px;letter-spacing:.32em;color:var(--muted-2);text-transform:uppercase;font-weight:600}
+.result h2{font-family:var(--serif);font-size:29px;font-weight:700;letter-spacing:-.02em;margin:8px 0 0;position:relative}
+.result .tag{font-size:11px;color:var(--burgundy-2);margin-top:4px;font-weight:600;letter-spacing:-.005em}
+.result .desc{font-size:11.5px;color:var(--ink-2);line-height:1.7;margin-top:11px;position:relative;letter-spacing:-.01em;max-width:100%}
+.meters{display:flex;gap:12px;margin-top:15px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.meter{flex:1}
+.meter .ml{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-bottom:5px;letter-spacing:.02em}
+.meter .ml b{color:var(--ink-2);font-weight:600}
+.meter .mt{height:2px;background:rgba(58,44,36,.09);border-radius:2px;overflow:hidden}
+.meter .mt i{display:block;height:100%;background:var(--burgundy);opacity:.75;border-radius:2px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+
+/* ── color grid ── */
+.chips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.cchip{
+  text-align:left;background:transparent;border:0;padding:0;border-radius:13px;
+  transition:transform .16s ease;
+}
+.cchip:active{transform:scale(.97)}
+.cchip .sw{
+  display:block;position:relative;height:74px;border-radius:13px;overflow:hidden;border:1px solid rgba(58,44,36,.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+}
+.cchip.is-on .sw{box-shadow:0 0 0 2px var(--burgundy), inset 0 1px 0 rgba(255,255,255,.25)}
+.cchip h4{font-size:10.5px;font-weight:600;margin:7px 0 1px;letter-spacing:-.015em;line-height:1.3}
+.cchip p{font-size:8.5px;color:var(--muted-2);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+
+/* ── nail preview ── */
+.preview{margin-top:14px;display:flex;align-items:center;gap:16px;padding:16px;position:relative;overflow:hidden}
+.preview .nw{position:relative;flex:0 0 76px;height:112px;display:flex;align-items:center;justify-content:center}
+.preview .nw::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#F4EAD9,rgba(244,234,217,0));}
+.preview .nw svg{position:relative;width:70px;height:112px}
+.preview .pinfo{flex:1;min-width:0}
+.preview .pinfo .pl{font-size:8.5px;letter-spacing:.24em;color:var(--muted-2);text-transform:uppercase;font-weight:600}
+.preview .pinfo h3{font-family:var(--serif);font-size:19px;font-weight:700;margin:6px 0 0;letter-spacing:-.01em}
+.preview .pinfo .meta{font-size:10px;color:var(--muted);margin-top:5px;letter-spacing:.02em}
+.preview .pinfo .fin{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:9.5px;color:var(--burgundy-2);
+  border:1px solid rgba(91,34,48,.2);border-radius:999px;padding:4px 9px;letter-spacing:.02em}
+.preview .pinfo .fin i{width:5px;height:5px;border-radius:50%;background:var(--champagne);display:block}
+
+/* ── tarot ── */
+.subtabs{display:flex;gap:22px;border-bottom:1px solid var(--line-soft);margin-bottom:20px}
+.subtab{
+  border:0;background:transparent;padding:0 0 11px;font-size:12.5px;color:var(--muted);position:relative;
+  font-weight:500;letter-spacing:-.01em;
+}
+.subtab.is-active{color:var(--ink);font-weight:700}
+.subtab.is-active::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1.5px;background:var(--burgundy)}
+.panel{display:none}
+.panel.is-active{display:block;animation:rise .45s cubic-bezier(.2,.75,.25,1) both}
+
+.tarot-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.tarot-intro p{font-size:11.5px;color:var(--muted);line-height:1.62;letter-spacing:-.01em;max-width:230px}
+.tarot-deck{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;perspective:900px;margin-bottom:18px}
+.tcard{display:block;position:relative;aspect-ratio:.66;border:0;background:transparent;padding:0}
+.tcard .inner{
+  display:block;position:absolute;inset:0;width:100%;height:100%;transition:transform .85s cubic-bezier(.2,.7,.2,1);
+  transform-style:preserve-3d;
+}
+.tcard.is-flipped .inner{transform:rotateY(180deg)}
+.tcard .face{
+  display:block;position:absolute;inset:0;border-radius:12px;overflow:hidden;backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;box-shadow:0 14px 24px -18px rgba(36,28,24,.9);
+}
+.tcard .back{
+  background:
+    radial-gradient(120% 80% at 50% 0%, #7A3444 0%, rgba(122,52,68,0) 60%),
+    linear-gradient(160deg,#5B2230 0%,#43151F 100%);
+  border:1px solid rgba(198,168,107,.45);
+  display:flex;align-items:center;justify-content:center;
+}
+.tcard .back::before{
+  content:"";position:absolute;inset:7px;border:1px solid rgba(198,168,107,.3);border-radius:8px;
+}
+.tcard .back .glyph{width:26px;height:26px;stroke:var(--champagne-2);fill:none;stroke-width:.9;opacity:.9}
+.tcard .front{
+  transform:rotateY(180deg);background:linear-gradient(165deg,#FFFDF8,#F6EEDF);
+  border:1px solid rgba(198,168,107,.5);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:10px 6px;text-align:center;gap:6px;
+}
+.tcard .front .num{position:absolute;top:7px;left:0;right:0;font-size:6.5px;letter-spacing:.2em;color:var(--muted-2)}
+.tcard .front::after{content:"";position:absolute;inset:5px;border:1px solid rgba(198,168,107,.3);border-radius:8px;pointer-events:none}
+.tcard .front .sign{position:absolute;bottom:8px;left:0;right:0;font-size:5.5px;letter-spacing:.24em;color:rgba(142,129,117,.75)}
+.tcard .front .art{width:34px;height:34px;stroke:var(--burgundy);fill:none;stroke-width:.9;opacity:.85}
+.tcard .front .nm{font-family:var(--serif);font-size:12px;letter-spacing:.02em;line-height:1.25}
+.tcard .front .kw{font-size:8px;color:var(--muted);letter-spacing:.04em}
+.tcard .front .swatch{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),0 2px 6px -3px rgba(0,0,0,.5)}
+.tcard .hint-tap{position:absolute;left:0;right:0;bottom:-19px;text-align:center;font-size:8px;color:var(--muted-2);letter-spacing:.06em;transition:opacity .3s ease}
+.tcard.is-flipped .hint-tap{opacity:0}
+.tcard.dealt{animation:deal .6s cubic-bezier(.2,.75,.25,1) both}
+@keyframes deal{from{opacity:0;transform:translateY(18px) rotate(-3deg)}to{opacity:1;transform:none}}
+
+.treading{margin-top:20px;display:none}
+.treading.is-on{display:block;animation:rise .5s both}
+.treading .lin{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line-soft)}
+.treading .lin .tk{flex:0 0 58px}
+.treading .lin .tk span{font-size:8px;letter-spacing:.14em;color:var(--muted-2);display:block;margin-bottom:4px}
+.treading .lin .tk b{font-family:var(--serif);font-size:13px;font-weight:700;letter-spacing:.02em}
+.treading .lin .tc{flex:1;font-size:10.5px;color:var(--ink-2);line-height:1.6;letter-spacing:-.005em}
+.treading .lin .tc em{font-style:normal;color:var(--burgundy-2);font-weight:600}
+.lucky{
+  margin-top:16px;padding:18px;border-radius:18px;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#5B2230,#42141E);color:#F8EFE2;
+  box-shadow:0 20px 34px -26px rgba(66,20,30,.9);
+}
+.lucky::after{
+  content:"";position:absolute;right:-50px;bottom:-70px;width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(198,168,107,.24),rgba(198,168,107,0) 66%);
+}
+.lucky .lk{font-size:8.5px;letter-spacing:.3em;color:rgba(248,239,226,.6);text-transform:uppercase;font-weight:600}
+.lucky h3{font-family:var(--serif);font-size:21px;font-weight:700;margin:9px 0 0;letter-spacing:-.01em}
+.lucky p{font-size:11px;line-height:1.66;color:rgba(248,239,226,.78);margin-top:8px;max-width:250px;letter-spacing:-.01em}
+.lucky .lsw{display:flex;gap:7px;margin-top:14px;position:relative;z-index:1}
+.lucky .lsw button{
+  width:32px;height:32px;border-radius:50%;border:1px solid rgba(248,239,226,.35);padding:0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+}
+
+/* ── manse form ── */
+.form{padding:17px 16px}
+.frow{display:flex;align-items:center;gap:12px;padding:10px 0}
+.frow+.frow{border-top:1px solid var(--line-soft)}
+.frow label{flex:0 0 74px;font-size:11px;color:var(--ink-2);font-weight:600;letter-spacing:-.01em}
+.frow label span{display:block;font-size:8.5px;color:var(--muted-2);font-weight:400;letter-spacing:.04em;margin-top:2px}
+.frow .fld{flex:1;min-width:0}
+input[type=date],select{
+  width:100%;border:1px solid var(--line);border-radius:10px;background:#FFFDF9;
+  padding:10px 11px;font-size:12px;color:var(--ink);appearance:none;-webkit-appearance:none;
+  letter-spacing:.01em;
+}
+select{
+  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238E8175' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;padding-right:28px;
+}
+input[type=date]:focus,select:focus{outline:0;border-color:rgba(91,34,48,.45);box-shadow:0 0 0 3px rgba(91,34,48,.07)}
+.seg{display:flex;gap:6px}
+.seg button{
+  flex:1;border:1px solid var(--line);background:#FFFDF9;border-radius:10px;padding:9px 4px;
+  font-size:11px;color:var(--muted);transition:all .18s;
+}
+.seg button.is-active{background:var(--ink);color:#FBF6EC;border-color:var(--ink);font-weight:600}
+.form .cta{width:100%;justify-content:center;margin-top:14px}
+.form .hint{margin-top:10px;text-align:center}
+
+/* ── saju result ── */
+.saju{margin-top:14px;display:none}
+.saju.is-on{display:block;animation:rise .5s both}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:16px 12px}
+.pillar{text-align:center}
+.pillar .pl{font-size:8px;letter-spacing:.14em;color:var(--muted-2);margin-bottom:8px}
+.pillar .ch{font-family:var(--serif);font-size:23px;line-height:1.25;letter-spacing:.02em}
+.pillar .ch .el{color:var(--burgundy)}
+.pillar .han{font-size:9px;color:var(--muted);letter-spacing:.1em;margin-top:5px}
+.pillar .el-tag{display:inline-block;margin-top:6px;font-size:8px;letter-spacing:.06em;color:var(--ink-2);
+  background:#F4ECDD;border-radius:999px;padding:2px 6px}
+.pillar.is-empty .ch,.pillar.is-empty .han{color:#C9BEB0}
+.pillar.is-empty .el-tag{background:transparent;color:#C9BEB0}
+.ilgan{margin-top:12px;padding:16px;display:flex;align-items:center;gap:14px}
+.ilgan .ring{
+  flex:0 0 54px;height:54px;border-radius:50%;border:1px solid rgba(198,168,107,.5);
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:20px;color:var(--burgundy);
+  background:radial-gradient(circle,#FBF4E6,#F5EBD9);
+}
+.ilgan .it{flex:1;min-width:0}
+.ilgan .it .l{font-size:8px;letter-spacing:.2em;color:var(--muted-2);text-transform:uppercase}
+.ilgan .it h4{font-family:var(--serif);font-size:16px;font-weight:700;margin:4px 0 3px}
+.ilgan .it p{font-size:10.5px;color:var(--muted);line-height:1.55;letter-spacing:-.005em}
+
+.elements{margin-top:12px;padding:16px}
+.el-row{display:flex;align-items:center;gap:10px;padding:5px 0}
+.el-row .en{flex:0 0 30px;font-family:var(--serif);font-size:12.5px;color:var(--ink-2)}
+.el-row .eb{flex:1;height:5px;background:rgba(58,44,36,.07);border-radius:3px;overflow:hidden}
+.el-row .eb i{display:block;height:100%;border-radius:3px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.el-row .ec{flex:0 0 22px;text-align:right;font-size:9.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.el-row.is-low .en{color:var(--burgundy);font-weight:600}
+.el-row.is-low .ec{color:var(--burgundy)}
+
+.balance{margin-top:12px;padding:18px;position:relative;overflow:hidden}
+.balance::before{
+  content:"";position:absolute;left:-30px;bottom:-50px;width:140px;height:140px;border-radius:50%;
+  background:radial-gradient(circle,var(--bcol,#E7D7B7),rgba(231,215,183,0) 70%);opacity:.5;
+}
+.balance .bk{font-size:8.5px;letter-spacing:.28em;color:var(--muted-2);text-transform:uppercase;font-weight:600}
+.balance h3{font-family:var(--serif);font-size:20px;font-weight:700;margin:8px 0 0;letter-spacing:-.01em;position:relative}
+.balance h3 b{color:var(--burgundy);font-weight:500}
+.balance p{font-size:11px;line-height:1.68;color:var(--ink-2);margin-top:9px;position:relative;letter-spacing:-.01em}
+.balance .rec{display:flex;gap:8px;margin-top:14px;position:relative}
+.balance .rec button{
+  flex:1;border:1px solid var(--line);background:#FFFDF9;border-radius:12px;padding:9px 8px;
+  display:flex;align-items:center;gap:8px;text-align:left;
+}
+.balance .rec button i{width:22px;height:22px;border-radius:50%;flex:0 0 22px;box-shadow:inset 0 0 0 1px rgba(58,44,36,.1)}
+.balance .rec button span{font-size:9.5px;line-height:1.25;color:var(--ink-2);letter-spacing:-.01em}
+
+/* ── library ── */
+.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 18px}
+.filters .chip{padding:9px 2px;text-align:center}
+.chip{
+  flex:0 0 auto;border:1px solid var(--line);background:transparent;border-radius:999px;
+  padding:8px 13px;font-size:11px;color:var(--muted);white-space:nowrap;letter-spacing:-.01em;
+  transition:all .18s ease;
+}
+.chip.is-active{background:var(--ink);color:#FBF6EC;border-color:var(--ink);font-weight:600}
+.lib-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.lcard{text-align:left;background:transparent;border:0;padding:0}
+.lcard .sw{
+  display:block;position:relative;height:104px;border-radius:15px;overflow:hidden;border:1px solid rgba(58,44,36,.08);
+  transition:transform .18s ease;
+}
+.lcard:active .sw{transform:scale(.98)}
+.lcard .sw .nailsm{position:absolute;right:8px;bottom:9px;width:42px;height:72px;opacity:.85}
+.lcard .lmeta{display:block;padding:7px 2px 0}
+.lcard h4{font-size:11.6px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.lcard .lrow{display:flex;align-items:baseline;justify-content:space-between;margin-top:3px;line-height:1.3}
+.lcard .hex{font-size:8.5px;color:var(--muted-2);letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.lcard .fin{font-size:8px;color:var(--burgundy-2);letter-spacing:.04em}
+.empty{padding:30px 0;text-align:center;font-size:11px;color:var(--muted-2)}
+
+/* ── shapes ── */
+.shapes-scroll{display:flex;gap:9px;overflow-x:auto;padding:3px 20px 8px;margin:0 -20px;scrollbar-width:none;scroll-padding-left:20px}
+.shapes-scroll::-webkit-scrollbar{display:none}
+.shape{
+  flex:0 0 66px;border:1px solid var(--line-soft);background:var(--card);border-radius:14px;
+  padding:9px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;
+  transition:all .2s ease;
+}
+.shape svg{width:34px;height:56px}
+.shape span{font-size:9px;color:var(--muted);letter-spacing:-.02em;text-align:center;line-height:1.2}
+.shape.is-active{border-color:rgba(91,34,48,.4);background:#FBF3E6;box-shadow:0 10px 18px -16px rgba(91,34,48,.8)}
+.shape.is-active span{color:var(--burgundy);font-weight:700}
+.shape-detail{margin-top:4px;padding:18px 16px;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px}
+.shape-detail .big{
+  height:150px;position:relative;display:flex;align-items:center;justify-content:center;
+}
+.shape-detail .big::before{content:"";position:absolute;inset:0;border-radius:16px;
+  background:radial-gradient(circle at 50% 42%,#F6ECDC,#F1E6D4);border:1px solid var(--line-soft)}
+.shape-detail .big svg{position:relative;width:80px;height:132px}
+.shape-detail .sinfo{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.shape-detail h3{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:-.01em}
+.shape-detail .sub{font-size:9px;letter-spacing:.2em;color:var(--muted-2);text-transform:uppercase;margin-top:5px}
+.shape-detail .desc{font-size:10.5px;color:var(--ink-2);line-height:1.6;margin-top:9px;letter-spacing:-.005em}
+.spec{margin-top:11px;display:grid;gap:6px}
+.spec div{display:flex;gap:8px;font-size:9.5px;line-height:1.45}
+.spec dt{flex:0 0 52px;color:var(--muted-2);letter-spacing:.02em}
+.spec dd{margin:0;color:var(--ink-2);flex:1}
+.stars{color:var(--champagne);letter-spacing:.08em}
+
+/* ── sheet ── */
+.sheet{position:absolute;inset:0;z-index:60;display:none}
+.sheet.is-open{display:block}
+.sheet-bd{position:absolute;inset:0;background:rgba(36,28,24,.42);backdrop-filter:blur(2px);animation:fadein .3s both}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.sheet-panel{
+  position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:26px 26px 0 0;
+  padding:10px 20px calc(24px + env(safe-area-inset-bottom));animation:up .38s cubic-bezier(.2,.8,.2,1) both;
+  box-shadow:0 -20px 50px -24px rgba(36,28,24,.5);
+}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.grab{width:36px;height:3px;border-radius:2px;background:rgba(58,44,36,.16);margin:0 auto 16px}
+.sheet-top{display:flex;gap:16px;align-items:center}
+.sheet-top .sw{display:block;flex:0 0 84px;height:84px;border-radius:16px;border:1px solid rgba(58,44,36,.08)}
+.sheet-top .st{flex:1;min-width:0}
+.sheet-top .st .l{font-size:8px;letter-spacing:.22em;color:var(--muted-2);text-transform:uppercase;font-weight:600}
+.sheet-top .st h3{font-family:var(--serif);font-size:21px;font-weight:700;margin:6px 0 0;letter-spacing:-.01em}
+.sheet-top .st .hex{font-size:10px;color:var(--muted);margin-top:4px;letter-spacing:.08em}
+.sheet-body{display:flex;gap:14px;margin-top:18px;align-items:center}
+.sheet-body .nw{flex:0 0 70px;height:104px;display:flex;align-items:center;justify-content:center}
+.sheet-body .nw svg{width:64px;height:104px}
+.sheet-body .bt{flex:1}
+.sheet-body .bt .lab{font-size:8.5px;letter-spacing:.2em;color:var(--muted-2);text-transform:uppercase;font-weight:600}
+.sheet-body .bt p{font-size:11px;color:var(--ink-2);line-height:1.65;margin-top:7px;letter-spacing:-.01em}
+.seasons-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.seasons-tags span{font-size:8.5px;border:1px solid var(--line);border-radius:999px;padding:3px 8px;color:var(--muted)}
+.sheet .cta{width:100%;justify-content:center;margin-top:18px}
+
+/* ── tabbar ── */
+.tabbar{
+  position:relative;z-index:30;flex:0 0 auto;display:grid;grid-template-columns:repeat(4,1fr);
+  padding:7px 4px calc(7px + env(safe-area-inset-bottom));
+  background:rgba(252,249,243,.94);backdrop-filter:blur(16px) saturate(1.1);
+  border-top:1px solid rgba(58,44,36,.09);
+  box-shadow:0 -10px 24px -22px rgba(58,44,36,.8);
+}
+.tab{
+  border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:7px 0 5px;color:#A4978A;font-size:9.5px;letter-spacing:-.01em;position:relative;
+  transition:color .2s ease;
+}
+.tab svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+.tab.is-active{color:var(--burgundy);font-weight:600}
+.tab.is-active svg{transform:translateY(-1px)}
+.tab.is-active::before{
+  content:"";position:absolute;top:0;width:16px;height:2px;border-radius:2px;background:var(--champagne);
+}
+.tab span{line-height:1.1}
+
+/* utilities */
+.mt6{margin-top:6px}.mt10{margin-top:10px}.mt14{margin-top:14px}.mt18{margin-top:18px}
+.center{text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media (min-width:520px){
+  body{background:#DED5C7;padding:0}
+  #app{height:100dvh;box-shadow:0 0 0 1px rgba(58,44,36,.08), 0 40px 90px -40px rgba(58,44,36,.45)}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5h3l1.4-2h7.2L17 8.5h3v10H4z"/><circle cx="12" cy="13.2" r="3.2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 14.4A7.6 7.6 0 0 1 9.2 4.7 7.9 7.9 0 1 0 19 14.4z"/><path d="M17.4 4.2l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><rect x="4" y="9" width="4" height="11" rx="2"/><rect x="10" y="4.5" width="4" height="15.5" rx="2"/><rect x="16" y="11" width="4" height="9" rx="2"/></symbol>
+  <symbol id="i-shape" viewBox="0 0 24 24"><path d="M9.6 20.5h4.8c1.2 0 1.9-.9 2.1-2.4.3-2.5.2-5.6-.3-7.9C15.7 7.4 14 5 12 5s-3.7 2.4-4.2 5.2c-.5 2.3-.6 5.4-.3 7.9.2 1.5.9 2.4 2.1 2.4z"/><path d="M8.4 17.7h7.2"/></symbol>
+  <symbol id="i-gallery" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 15l4.5-4 3.5 3 3-2.5L20 15"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 17l-1.8-5-4.9-1.8 4.9-1.8z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.2 5.4 5.8.5-4.4 3.8 1.4 5.7L12 16.3l-5 3.1 1.4-5.7L4 9.9l5.8-.5z"/></symbol>
+  <symbol id="i-crescent" viewBox="0 0 24 24"><path d="M19 14.4A7.6 7.6 0 0 1 9.2 4.7 7.9 7.9 0 1 0 19 14.4z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5"/></symbol>
+</svg>
+
+<main id="main">
+
+  <!-- ══════════════ 1. 홈 ══════════════ -->
+  <section class="screen is-active" id="screen-home" data-screen="home" aria-label="홈">
+    <div class="home-top rise">
+      <div class="brand-kicker"><span class="dot"></span>파주 운정 · 진정네일<span class="dot"></span></div>
+      <h1 class="brand">진정뷰티</h1>
+      <div class="brand-latin">Jinjeong Beauty</div>
+      <div class="brand-rule"></div>
+    </div>
+
+    <div class="hero rise">
+      <div class="hero-orbit"></div>
+      <p class="eyebrow eyebrow--warm">Today's color diagnosis</p>
+      <h2 class="hero-title">내 손에 맞는<br>오늘의 컬러 찾기</h2>
+      <p class="hero-desc">손등 사진 한 장이면 충분해요.<br>피부 톤을 읽고 어울리는 젤 컬러를<br>골라 드려요.</p>
+      <button class="cta" data-go="color">퍼스널컬러 진단 <span class="arw"><svg><use href="#i-arrow"/></svg></span></button>
+      <p class="hero-note">사진 없이 샘플 톤으로도 둘러볼 수 있어요</p>
+      <div class="hero-fan" id="heroFan" aria-hidden="true"></div>
+    </div>
+
+    <div class="section-head rise"><h2 class="section-title">오늘의 메뉴</h2><span class="section-note">04 Menu</span></div>
+    <div class="quick rise">
+      <button class="qcard" data-go="color">
+        <span class="qnum">01</span>
+        <span class="qi"><svg><use href="#i-camera"/></svg></span>
+        <h3>퍼스널컬러 진단</h3>
+        <p>손등 사진으로 톤 읽고<br>어울리는 컬러 추천</p>
+      </button>
+      <button class="qcard" data-go="fortune">
+        <span class="qnum">02</span>
+        <span class="qi"><svg><use href="#i-moon"/></svg></span>
+        <h3>타로 · 만세력</h3>
+        <p>오늘의 카드와 사주 오행으로<br>행운 컬러 보기</p>
+      </button>
+      <button class="qcard" data-go="library">
+        <span class="qnum">03</span>
+        <span class="qi"><svg><use href="#i-palette"/></svg></span>
+        <h3>컬러 팔레트</h3>
+        <p>시럽 · 캣아이 · 글리터<br>젤 컬러 라이브러리</p>
+      </button>
+      <button class="qcard" data-go="library" data-shape="1">
+        <span class="qnum">04</span>
+        <span class="qi"><svg><use href="#i-shape"/></svg></span>
+        <h3>손톱 쉐입 백과</h3>
+        <p>7가지 쉐입별 추천 손과<br>어울리는 아트</p>
+      </button>
+    </div>
+
+    <div class="section-head rise"><h2 class="section-title">이번 주의 컬러</h2><span class="section-note">Pick</span></div>
+    <div class="hscroll rise" id="homePicks"></div>
+
+    <div class="shop rise">
+      <div class="stamp"><b>진정네일</b><span>JINJEONG</span></div>
+      <dl>
+        <b>진정네일 · 파주 운정점</b><br>
+        경의로1218 월드타워 12차 510호<br>
+        <span class="handle">@g_ni_ya</span>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ══════════════ 2. 퍼스널컬러 ══════════════ -->
+  <section class="screen" id="screen-color" data-screen="color" aria-label="퍼스널컬러 진단">
+    <div class="screen-head rise">
+      <div class="idx"><span>01 — Personal Color</span><i></i></div>
+      <h1 class="screen-title">퍼스널컬러 진단</h1>
+      <p class="screen-desc">손등 사진 한 장으로 피부 톤을 읽어 드려요.</p>
+    </div>
+
+    <div class="card capture-card rise">
+      <div class="frame" id="captureFrame">
+        <div class="scan"></div>
+        <div class="cam"><svg><use href="#i-camera"/></svg></div>
+        <div class="ft">손등을 찍어 주세요</div>
+        <div class="fs">자연광 아래, 배경 없이 손등만<br>담기면 더 정확해요</div>
+      </div>
+      <div class="cap-actions">
+        <label class="cap-btn" for="cameraInput">
+          <svg><use href="#i-camera"/></svg>사진 촬영
+        </label>
+        <label class="cap-btn" for="galleryInput">
+          <svg><use href="#i-gallery"/></svg>앨범에서
+        </label>
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" class="sr">
+        <input type="file" id="galleryInput" accept="image/*" class="sr">
+      </div>
+      <div class="preset-row">
+        <span class="lbl">샘플</span>
+        <button class="preset" data-preset="spring"><i style="background:linear-gradient(140deg,#F6DCC6,#EFC9AF)"></i>봄 웜 손</button>
+        <button class="preset" data-preset="summer"><i style="background:linear-gradient(140deg,#EBD3C9,#DCC0BC)"></i>여름 쿨 손</button>
+        <button class="preset" data-preset="winter"><i style="background:linear-gradient(140deg,#E6CFC4,#C9AFA6)"></i>겨울 쿨 손</button>
+      </div>
+      <div class="status" id="pcStatus">
+        <span class="st" id="pcStatusText">톤 분석 중</span>
+        <span class="bar"><i id="pcBar"></i></span>
+      </div>
+    </div>
+
+    <div class="season-tabs rise" id="pcSeasons" role="tablist" aria-label="계절 톤"></div>
+
+    <div class="card result rise" id="pcResult"></div>
+
+    <div class="section-head rise"><h2 class="section-title">추천 컬러</h2><span class="section-note" id="pcCount">6 Colors</span></div>
+    <div class="chips-grid rise" id="pcChips"></div>
+
+    <div class="card preview rise" id="pcPreview"></div>
+    <p class="hint mt10" style="text-align:center">사진은 기기 안에서만 분석되고 저장되지 않아요.</p>
+  </section>
+
+  <!-- ══════════════ 3. 타로 · 만세력 ══════════════ -->
+  <section class="screen" id="screen-fortune" data-screen="fortune" aria-label="타로와 만세력">
+    <div class="screen-head rise">
+      <div class="idx"><span>02 — Tarot &amp; Manse</span><i></i></div>
+      <h1 class="screen-title">타로 · 만세력<br>행운 컬러</h1>
+      <p class="screen-desc">오늘의 기운을 읽고 손끝에 필요한 색을 골라요.</p>
+    </div>
+
+    <div class="subtabs rise" role="tablist">
+      <button class="subtab is-active" data-panel="tarot" role="tab" aria-selected="true">타로 컬러</button>
+      <button class="subtab" data-panel="saju" role="tab" aria-selected="false">만세력 오행</button>
+    </div>
+
+    <div class="panel is-active" id="panel-tarot">
+      <div class="tarot-intro rise">
+        <p>카드 세 장을 한 장씩 뒤집어 보세요. 나온 카드의 색이 오늘 손에 필요한 컬러예요.</p>
+        <button class="cta cta--ghost cta--sm" id="tarotReset" type="button">다시 뽑기</button>
+      </div>
+
+      <div class="tarot-deck rise" id="tarotDeck"></div>
+
+      <div class="treading" id="tarotReading"></div>
+    </div>
+
+    <div class="panel" id="panel-saju">
+      <form class="card form rise" id="sajuForm" novalidate>
+        <div class="frow">
+          <label for="birthDate">생년월일<span>양력 기준</span></label>
+          <div class="fld"><input type="date" id="birthDate" min="1930-01-01" max="2026-12-31" required></div>
+        </div>
+        <div class="frow">
+          <label for="birthTime">태어난 시간<span>모르면 비워 두세요</span></label>
+          <div class="fld">
+            <select id="birthTime">
+              <option value="">모름</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow">
+          <label>성별<span>선택</span></label>
+          <div class="fld">
+            <div class="seg" id="genderSeg">
+              <button type="button" class="is-active" data-g="f">여성</button>
+              <button type="button" data-g="m">남성</button>
+              <button type="button" data-g="n">밝히지 않음</button>
+            </div>
+          </div>
+        </div>
+        <button class="cta cta--burgundy" type="submit">오행 풀이 보기 <span class="arw"><svg><use href="#i-arrow"/></svg></span></button>
+        <p class="hint">절입 시각은 평균값으로 계산해 하루 정도 차이가 날 수 있어요. 재미와 참고로만 봐 주세요.</p>
+      </form>
+
+      <div class="saju" id="sajuResult"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 4. 컬러 · 쉐입 ══════════════ -->
+  <section class="screen" id="screen-library" data-screen="library" aria-label="컬러 팔레트와 손톱 쉐입">
+    <div class="screen-head rise">
+      <div class="idx"><span>03 — Colors &amp; Shapes</span><i></i></div>
+      <h1 class="screen-title">컬러 팔레트<br>손톱 쉐입 백과</h1>
+      <p class="screen-desc">진정네일에서 만나는 젤 컬러와 쉐입을 한눈에.</p>
+    </div>
+
+    <div class="filters rise" id="libFilters"></div>
+    <div class="lib-grid rise" id="libGrid"></div>
+    <p class="empty" id="libEmpty" hidden>해당하는 컬러가 없어요.</p>
+
+    <div class="section-head rise" id="shapeSection">
+      <h2 class="section-title">손톱 쉐입 가이드</h2><span class="section-note">07 Shapes</span>
+    </div>
+    <div class="shapes-scroll rise" id="shapeRow"></div>
+    <div class="card shape-detail rise" id="shapeDetail"></div>
+    <p class="hint mt14" style="text-align:center">쉐입은 손톱 길이와 손가락 비율에 따라<br>매장에서 함께 정해 보는 걸 추천해요.</p>
+  </section>
+
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="주요 화면">
+  <button class="tab is-active" data-go="home" role="tab" aria-selected="true">
+    <svg><use href="#i-home"/></svg><span>홈</span>
+  </button>
+  <button class="tab" data-go="color" role="tab" aria-selected="false">
+    <svg><use href="#i-camera"/></svg><span>퍼스널컬러</span>
+  </button>
+  <button class="tab" data-go="fortune" role="tab" aria-selected="false">
+    <svg><use href="#i-moon"/></svg><span>타로·만세력</span>
+  </button>
+  <button class="tab" data-go="library" role="tab" aria-selected="false">
+    <svg><use href="#i-palette"/></svg><span>컬러·쉐입</span>
+  </button>
+</nav>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="sheet-bd" data-close="1"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="컬러 상세">
+    <div class="grab"></div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+</div>
+<script>
+/* ═══════════════════════════════════════════════════════════
+   진정뷰티 · JINJEONG BEAUTY — prototype logic
+   ═══════════════════════════════════════════════════════════ */
+(function(){
+"use strict";
+
+/* ─────────────── helpers ─────────────── */
+const $  = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const el = (h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild;};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+function hexToRgb(h){
+  h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');
+  return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];
+}
+function mix(hex, target, amt){
+  const [r,g,b]=hexToRgb(hex), t=hexToRgb(target);
+  const c=[r,g,b].map((v,i)=>Math.round(v+(t[i]-v)*amt));
+  return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('');
+}
+const lighten=(h,a)=>mix(h,'#FFFFFF',a);
+const darken =(h,a)=>mix(h,'#1A120E',a);
+
+/* ─────────────── palette data ─────────────── */
+const FINISH={syrup:'시럽',cateye:'자석·캣아이',glitter:'글리터',solid:'풀컬러',french:'프렌치'};
+
+const COLORS=[
+ {id:'champagne-cateye', name:'샴페인 캣아이', hex:'#C9A265', finish:'cateye', mood:'샴페인 빛이 흐르는 자석 광택. 손을 가장 고급스럽게 보이게 하는 진정네일 시그니처.', seasons:['spring','autumn']},
+ {id:'silver-cateye',    name:'실버 캣아이',   hex:'#B7B3AD', finish:'cateye', mood:'차가운 은빛이 사선으로 흐르는 자석 라인. 겨울 쿨 톤의 손을 하얗게.', seasons:['winter']},
+ {id:'burgundy-syrup',   name:'버건디 시럽',   hex:'#6E2033', finish:'syrup',  mood:'잘 익은 체리빛 시럽. 두 겹 발라야 깊이가 살아나는 가을의 기본.', seasons:['autumn','winter']},
+ {id:'rosewood-syrup',   name:'로즈우드 시럽', hex:'#8C4A4E', finish:'syrup',  mood:'장밋빛이 감도는 나무색. 화장품 없이도 손끝이 따뜻해 보여요.', seasons:['autumn']},
+ {id:'milky-mauve',      name:'밀키 모브',     hex:'#C3A6AC', finish:'syrup',  mood:'우유를 섞은 모브. 여름 쿨 톤의 얼굴빛을 맑게 정돈해 줘요.', seasons:['summer']},
+ {id:'oat-nude',         name:'오트밀 누드',   hex:'#D9C7AF', finish:'solid',  mood:'오트밀처럼 담백한 누드. 어떤 옷에도 붙는 데일리 컬러.', seasons:['spring','autumn']},
+ {id:'cream-ivory',      name:'크림 아이보리', hex:'#F2E8D7', finish:'solid',  mood:'크림처럼 부드러운 아이보리. 손이 길고 깨끗해 보이는 톤.', seasons:['spring']},
+ {id:'black-tea',        name:'블랙티 시럽',   hex:'#3B2A24', finish:'syrup',  mood:'진하게 우린 홍차빛. 가을 니트와 가장 잘 붙는 어두운 온도.', seasons:['autumn','winter']},
+ {id:'cherry-mauve',     name:'체리 모브',     hex:'#A8525F', finish:'syrup',  mood:'체리 한 알의 발색. 겨울 쿨 톤에 생기를 더하는 포인트.', seasons:['winter']},
+ {id:'terracotta',       name:'테라코타',      hex:'#B5674A', finish:'solid',  mood:'구운 흙빛. 웜 톤 손에 자연스럽게 스며드는 가을 컬러.', seasons:['autumn','spring']},
+ {id:'antique-gold',     name:'앤티크 골드',   hex:'#C09A5B', finish:'glitter',mood:'앤티크 주얼리 같은 금빛 글리터. 포인트 손가락에 한 겹.', seasons:['autumn']},
+ {id:'cocoa-glitter',    name:'코코아 글리터', hex:'#8B6A57', finish:'glitter',mood:'코코아 파우더 같은 잔글리터. 어두운 시럽 위에 얹으면 깊어져요.', seasons:['autumn']},
+ {id:'crystal-glitter',  name:'크리스탈 글리터',hex:'#E6DED2',finish:'glitter',mood:'투명하게 흩어지는 크리스탈. 맑은 손을 위한 가장 가벼운 반짝임.', seasons:['summer']},
+ {id:'pale-sage',        name:'페일 세이지',   hex:'#A8B39A', finish:'solid',  mood:'옅은 세이지 그린. 봄 웜 톤에 차분한 산뜻함을 더해요.', seasons:['spring','summer']},
+ {id:'moss-green',       name:'모스 그린',     hex:'#5D6A4E', finish:'solid',  mood:'깊은 이끼빛. 손에 무게 중심을 잡아 주는 그린.', seasons:['autumn']},
+ {id:'deep-plum',        name:'딥 플럼',       hex:'#4A2338', finish:'solid',  mood:'짙은 자두빛. 겨울 쿨 톤의 손을 가장 선명하게 살려요.', seasons:['winter']},
+ {id:'powder-blue',      name:'파우더 블루',   hex:'#A9BCCB', finish:'solid',  mood:'파우더리한 블루. 여름 쿨 톤에 시원한 공기를 넣어요.', seasons:['summer']},
+ {id:'periwinkle',       name:'페리윙클',      hex:'#8E8FBE', finish:'solid',  mood:'은은한 페리윙클. 쿨 톤 손에 낯선 예쁨을 더하는 색.', seasons:['summer','winter']},
+ {id:'smoky-lavender',   name:'스모키 라벤더', hex:'#A79EB0', finish:'syrup',  mood:'안개 낀 라벤더. 무채색과 잘 섞이는 부드러운 시럽.', seasons:['summer']},
+ {id:'stone-grey',       name:'스톤 그레이',   hex:'#8B8781', finish:'solid',  mood:'무채색 스톤 그레이. 어떤 컬러와도 다투지 않는 정돈된 색.', seasons:['winter']},
+ {id:'frost-rose',       name:'프로스트 로즈', hex:'#D6A9AC', finish:'syrup',  mood:'서리 내린 듯한 로즈. 여름 쿨 톤의 얼굴을 화사하게.', seasons:['summer']},
+ {id:'nude-french',      name:'누드 프렌치',   hex:'#EADCCB', finish:'french', tip:'#FBF4E8', mood:'누드 위에 얹은 크림 프렌치. 가장 단정한 손톱의 기준.', seasons:['spring']},
+ {id:'black-french',     name:'블랙 프렌치',   hex:'#E6D6C6', finish:'french', tip:'#231D1A', mood:'누드 위에 그은 블랙 라인. 겨울 쿨 톤에 어울리는 날카로움.', seasons:['winter']},
+ {id:'champagne-glitter',name:'샴페인 글리터', hex:'#DCC49A', finish:'glitter',mood:'샴페인 거품 같은 글리터. 웜 톤 손에 빛을 얹는 가장 쉬운 방법.', seasons:['spring','autumn']},
+ {id:'deep-navy',        name:'딥 네이비',     hex:'#2C3A4A', finish:'solid',  mood:'한밤의 네이비. 물의 기운을 채우는 가장 차분한 어두움.', seasons:['winter']},
+ {id:'peach-nude',       name:'피치 누드',     hex:'#E5C1A8', finish:'syrup',  mood:'복숭아빛 누드. 봄 웜 톤의 손에 혈색을 더해요.', seasons:['spring']}
+];
+const byId=(id)=>COLORS.find(c=>c.id===id);
+
+const SEASONS={
+ spring:{key:'spring',name:'봄 웜',latin:'Spring Warm',tag:'맑고 화사한 웜 라이트',tone:'#EFC79F',
+  desc:'복숭아빛이 도는 맑은 웜 톤이에요. 노란 기운이 살짝 돌지만 채도가 높아서, 우유빛 누드와 샴페인 펄이 가장 자연스럽게 붙어요.',
+  meters:[['밝기',78],['채도',58],['온도',74]],
+  colors:['champagne-cateye','peach-nude','cream-ivory','champagne-glitter','terracotta','nude-french'],
+  tip:'포인트 손가락엔 샴페인 캣아이, 나머지는 오트밀 누드로 정리하면 손이 가장 깨끗해 보여요.'},
+ summer:{key:'summer',name:'여름 쿨',latin:'Summer Cool',tag:'부드럽고 안개 낀 쿨 뮤트',tone:'#D8BCBC',
+  desc:'회보랏빛이 감도는 부드러운 쿨 톤이에요. 대비가 낮아서 밀키 모브나 프로스트 로즈 같은 안개 낀 컬러가 얼굴을 맑게 정돈해 줘요.',
+  meters:[['밝기',72],['채도',36],['온도',30]],
+  colors:['milky-mauve','frost-rose','smoky-lavender','powder-blue','crystal-glitter','periwinkle'],
+  tip:'시럽을 얇게 두 번 발라야 원래의 뮤트 톤이 살아나요. 한 겹에 진하게 바르면 탁해 보여요.'},
+ autumn:{key:'autumn',name:'가을 웜',latin:'Autumn Warm',tag:'깊고 그윽한 웜 딥',tone:'#B5674A',
+  desc:'붉은 기운이 깊게 깔린 웜 딥 톤이에요. 버건디와 코코아처럼 어두운 온도가 손끝을 차분하게 잡아 주고, 가을 코트와 잘 어울려요.',
+  meters:[['밝기',50],['채도',56],['온도',78]],
+  colors:['burgundy-syrup','rosewood-syrup','black-tea','cocoa-glitter','moss-green','antique-gold'],
+  tip:'버건디 시럽 위에 앤티크 골드 글리터를 한 점만 얹으면 손이 훨씬 고급스러워요.'},
+ winter:{key:'winter',name:'겨울 쿨',latin:'Winter Cool',tag:'선명한 대비의 쿨 딥',tone:'#4A2338',
+  desc:'대비가 또렷한 쿨 딥 톤이에요. 플럼과 체리처럼 짙고 차가운 색이 손을 하얗게 살려 주고, 실버 펄이 잘 받아요.',
+  meters:[['밝기',46],['채도',62],['온도',22]],
+  colors:['deep-plum','cherry-mauve','silver-cateye','stone-grey','deep-navy','black-french'],
+  tip:'풀컬러로 진하게 발라도 부담이 없어요. 실버 캣아이를 한 손에만 포인트로 얹어 보세요.'}
+};
+const SEASON_ORDER=['spring','summer','autumn','winter'];
+
+/* ─────────────── swatch & nail rendering ─────────────── */
+function swatchBg(c){
+  const h=c.hex;
+  switch(c.finish){
+    case 'cateye':
+      return `radial-gradient(60% 90% at 78% 14%, rgba(255,255,255,.75), rgba(255,255,255,0) 60%),
+              linear-gradient(118deg, ${darken(h,.22)} 0%, ${lighten(h,.42)} 34%, ${h} 50%, ${darken(h,.28)} 74%, ${lighten(h,.18)} 100%)`;
+    case 'glitter':
+      return `radial-gradient(circle at 22% 26%, rgba(255,255,255,.95) 0 1px, rgba(255,255,255,0) 2px),
+              radial-gradient(circle at 62% 18%, rgba(255,255,255,.8) 0 1px, rgba(255,255,255,0) 2px),
+              radial-gradient(circle at 78% 46%, rgba(255,250,235,.9) 0 1.2px, rgba(255,255,255,0) 2.4px),
+              radial-gradient(circle at 38% 62%, rgba(255,255,255,.75) 0 1px, rgba(255,255,255,0) 2px),
+              radial-gradient(circle at 16% 78%, rgba(255,248,230,.85) 0 1.2px, rgba(255,255,255,0) 2.4px),
+              radial-gradient(circle at 68% 82%, rgba(255,255,255,.7) 0 1px, rgba(255,255,255,0) 2px),
+              radial-gradient(120% 100% at 20% 0%, rgba(255,255,255,.5), rgba(255,255,255,0) 55%),
+              linear-gradient(160deg, ${lighten(h,.12)}, ${h} 60%, ${darken(h,.14)})`;
+    case 'french':
+      return `linear-gradient(180deg, ${c.tip} 0 20%, rgba(0,0,0,0) 20.6%),
+              radial-gradient(120% 90% at 25% 0%, rgba(255,255,255,.4), rgba(255,255,255,0) 55%),
+              linear-gradient(160deg, ${lighten(h,.06)}, ${h} 70%, ${darken(h,.06)})`;
+    case 'syrup':
+      return `radial-gradient(85% 65% at 30% 6%, rgba(255,255,255,.3), rgba(255,255,255,0) 58%),
+              linear-gradient(155deg, ${lighten(h,.12)} 0%, ${h} 46%, ${darken(h,.2)} 100%)`;
+    default:
+      return `radial-gradient(95% 70% at 28% 4%, rgba(255,255,255,.26), rgba(255,255,255,0) 56%),
+              linear-gradient(160deg, ${lighten(h,.06)} 0%, ${h} 60%, ${darken(h,.14)} 100%)`;
+  }
+}
+
+const SHAPE_PATHS={
+ almond:'M60 30C47 49 36 79 35 108C34 126 36 139 39 146C44 151 76 151 81 146C84 139 86 126 85 108C84 79 73 49 60 30Z',
+ oval:'M60 38C48 55 38 82 37 111C36 128 38 141 41 147C46 151 74 151 79 147C82 141 84 128 83 111C82 82 72 55 60 38Z',
+ round:'M60 44C45 44 35 60 35 86L35 112C35 128 37 140 40 147C45 151 75 151 80 147C83 140 85 128 85 112L85 86C85 60 75 44 60 44Z',
+ square:'M36 50L84 50L84 137C84 144 81 148 76 148L44 148C39 148 36 144 36 137Z',
+ squoval:'M36 56C36 52 39 49 44 49L76 49C81 49 84 52 84 56L84 136C84 143 79 148 72 148L48 148C41 148 36 143 36 136Z',
+ coffin:'M52 32L68 32L82 80L82 134C82 143 77 148 70 148L50 148C43 148 38 143 38 134L38 80Z',
+ stiletto:'M60 16L73 66L85 100L85 134C85 143 80 148 73 148L47 148C40 148 35 143 35 134L35 100Z'
+};
+const FINGER_PATH='M20 210L20 96C20 58 37 26 60 26C83 26 100 58 100 96L100 210Z';
+let uid=0;
+function nailSVG(o){
+  const opt=Object.assign({shape:'almond',color:'#C9A265',finish:'solid',tip:null,finger:true,crop:false,ghost:false,trim:false},o);
+  const d=SHAPE_PATHS[opt.shape]||SHAPE_PATHS.almond;
+  const k='n'+(++uid);
+  const h=opt.color;
+  if(opt.ghost){
+    return `<svg viewBox="16 6 88 152" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="${d}" fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.55)" stroke-width="1.8"/>
+      <path d="M41 142c11 4 27 4 38 0" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="1.4"/>
+    </svg>`;
+  }
+  let body='',overlay='';
+  if(opt.finish==='french'){
+    body=`<rect x="0" y="0" width="120" height="210" fill="${h}"/>`;
+    overlay=`<rect x="0" y="16" width="120" height="26" fill="${opt.tip||lighten(h,.55)}"/>
+             <rect x="0" y="42" width="120" height="1" fill="rgba(255,255,255,.5)"/>`;
+  }else if(opt.finish==='cateye'){
+    body=`<rect x="0" y="0" width="120" height="210" fill="${h}"/>`;
+    overlay=`<rect x="0" y="0" width="120" height="210" fill="url(#cat-${k})"/>
+             <rect x="0" y="0" width="120" height="210" fill="url(#cat2-${k})"/>`;
+  }else if(opt.finish==='glitter'){
+    body=`<rect x="0" y="0" width="120" height="210" fill="${h}"/>`;
+    let dots='';
+    for(let i=0;i<26;i++){
+      const t=(i*37)%97, u=(i*61)%89;
+      const x=32+t*0.58, y=36+u*1.24, r=(i%3===0?1.7:1.05);
+      dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#FFF8EA" opacity="${(0.35+(i%5)*0.11).toFixed(2)}"/>`;
+    }
+    overlay=dots;
+  }else{
+    body=`<rect x="0" y="0" width="120" height="210" fill="${h}"/>`;
+  }
+  const vb=opt.ghost?'16 6 88 152':opt.crop?'16 6 88 152':opt.trim?'0 10 120 158':'0 0 120 210';
+  return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="네일 컬러 미리보기">
+    <defs>
+      <clipPath id="c-${k}"><path d="${d}"/></clipPath>
+      <linearGradient id="sk-${k}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#F6DFCD"/><stop offset=".55" stop-color="#EBCDB8"/><stop offset="1" stop-color="#DDB79F"/>
+      </linearGradient>
+      <linearGradient id="sh-${k}" x1="0" y1="0" x2=".35" y2="1">
+        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
+        <stop offset=".42" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset=".74" stop-color="#1A120E" stop-opacity=".07"/>
+        <stop offset="1" stop-color="#1A120E" stop-opacity=".16"/>
+      </linearGradient>
+      <linearGradient id="cat-${k}" x1="0" y1="1" x2=".9" y2="0">
+        <stop offset="0" stop-color="#FFFDF6" stop-opacity="0"/>
+        <stop offset=".3" stop-color="#FFFDF6" stop-opacity=".12"/>
+        <stop offset=".44" stop-color="#FFFDF6" stop-opacity=".85"/>
+        <stop offset=".56" stop-color="#FFFDF6" stop-opacity=".06"/>
+        <stop offset="1" stop-color="#1A120E" stop-opacity=".18"/>
+      </linearGradient>
+      <linearGradient id="cat2-${k}" x1="1" y1=".1" x2="0" y2=".9">
+        <stop offset="0" stop-color="#1A120E" stop-opacity=".22"/>
+        <stop offset=".5" stop-color="#1A120E" stop-opacity="0"/>
+        <stop offset="1" stop-color="#FFFDF6" stop-opacity=".18"/>
+      </linearGradient>
+    </defs>
+    ${opt.finger?`
+      <path d="${FINGER_PATH}" fill="url(#sk-${k})"/>
+      <path d="M32 128c9 6 19 8 28 8s19-2 28-8" fill="none" stroke="#D2A78F" stroke-opacity=".35" stroke-width="1.3"/>
+      <ellipse cx="60" cy="152" rx="26" ry="6" fill="#D9AE96" opacity=".28"/>
+      <ellipse cx="60" cy="40" rx="26" ry="14" fill="#FFF6EC" opacity=".3"/>`:''}
+    <path d="${d}" fill="#1A120E" opacity=".1" transform="translate(1.5,3)"/>
+    <g clip-path="url(#c-${k})">
+      ${body}${overlay}
+      <rect x="0" y="0" width="120" height="210" fill="url(#sh-${k})"/>
+      <ellipse cx="47" cy="76" rx="9" ry="26" fill="#FFFFFF" opacity=".26" transform="rotate(-14 47 76)"/>
+      <ellipse cx="47" cy="76" rx="4" ry="16" fill="#FFFFFF" opacity=".3" transform="rotate(-14 47 76)"/>
+    </g>
+    <path d="${d}" fill="none" stroke="#1A120E" stroke-opacity=".14" stroke-width=".9"/>
+    <path d="M38 146c12 4 32 4 44 0" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.2"/>
+  </svg>`;
+}
+
+/* ─────────────── app state & navigation ─────────────── */
+const state={screen:'home',season:'autumn',preview:'burgundy-syrup',filter:'all',shape:'almond',tarot:[],flipped:0,scroll:{}};
+const main=$('#main');
+
+function go(name,opts={}){
+  if(state.screen===name && !opts.force) { if(opts.scrollTo!==undefined) main.scrollTo({top:opts.scrollTo,behavior:'smooth'}); return; }
+  state.scroll[state.screen]=main.scrollTop;
+  state.screen=name;
+  $$('.screen').forEach(s=>s.classList.toggle('is-active',s.dataset.screen===name));
+  $$('.tab').forEach(t=>{
+    const on=t.dataset.go===name;
+    t.classList.toggle('is-active',on); t.setAttribute('aria-selected',on?'true':'false');
+  });
+  main.scrollTop = opts.top!==undefined ? opts.top : (state.scroll[name]||0);
+  if(opts.scrollTo!==undefined){
+    const target=$(opts.scrollTo);
+    if(target) requestAnimationFrame(()=>{ main.scrollTo({top:target.offsetTop-10,behavior:'smooth'}); });
+  }
+}
+
+/* ─────────────── screen: home ─────────────── */
+function renderHome(){
+  $('#heroFan').innerHTML=[
+    {c:'burgundy-syrup',r:-13,x:10,y:8,s:.7},
+    {c:'champagne-cateye',r:2,x:54,y:0,s:.86},
+    {c:'milky-mauve',r:15,x:96,y:10,s:.68}
+  ].map(n=>`<div style="position:absolute;left:${n.x}px;top:${n.y}px;transform:rotate(${n.r}deg) scale(${n.s});transform-origin:bottom center;opacity:.96">${nailSVG({shape:'almond',color:byId(n.c).hex,finish:byId(n.c).finish,tip:byId(n.c).tip,finger:false,crop:true}).replace('<svg','<svg width="76" height="132"')}</div>`).join('');
+
+  const picks=['champagne-cateye','burgundy-syrup','oat-nude','milky-mauve'];
+  $('#homePicks').innerHTML=picks.map(id=>{
+    const c=byId(id);
+    return `<button class="pick" data-color="${c.id}">
+      <div class="sw" style="background:${swatchBg(c)}">
+        <span class="nailsm">${nailSVG({shape:'almond',ghost:true})}</span>
+      </div>
+      <h4>${c.name}</h4><p>${FINISH[c.finish]} · ${c.seasons.map(s=>SEASONS[s].name).join(' / ')}</p>
+    </button>`;
+  }).join('');
+}
+
+/* ─────────────── screen: personal color ─────────────── */
+function renderSeasons(){
+  $('#pcSeasons').innerHTML=SEASON_ORDER.map(k=>{
+    const s=SEASONS[k];
+    return `<button data-season="${k}" class="${state.season===k?'is-active':''}" role="tab" aria-selected="${state.season===k}">
+      ${s.name}<span class="k">${s.latin.split(' ')[0].toUpperCase()}</span></button>`;
+  }).join('');
+}
+function renderPersonal(){
+  const s=SEASONS[state.season];
+  $('#pcResult').style.setProperty('--tone',s.tone);
+  const dotColors=s.colors.slice(0,3).map(id=>byId(id).hex);
+  $('#pcResult').innerHTML=`
+    <div class="alias">${s.latin} · Auto Tone</div>
+    <h2>${s.name}</h2>
+    <div class="tag">${s.tag}</div>
+    <span class="sdot" style="background:linear-gradient(150deg,${s.tone},${dotColors[0]} 55%,${dotColors[1]})"></span>
+    <p class="desc">${s.desc}</p>
+    <div class="meters">
+      ${s.meters.map(([l,v])=>`<div class="meter"><div class="ml"><span>${l}</span><b>${v}</b></div><div class="mt"><i style="width:${v}%"></i></div></div>`).join('')}
+    </div>`;
+  $('#pcChips').innerHTML=s.colors.map(id=>{
+    const c=byId(id);
+    return `<button class="cchip ${state.preview===c.id?'is-on':''}" data-color="${c.id}" data-act="preview">
+      <span class="sw" style="background:${swatchBg(c)}"></span>
+      <h4>${c.name}</h4><p>${c.hex.toUpperCase()}</p></button>`;
+  }).join('');
+  $('#pcCount').textContent=s.colors.length+' Colors';
+  renderPreview();
+}
+function renderPreview(){
+  const c=byId(state.preview)||byId('oat-nude');
+  const box=$('#pcPreview');
+  box.innerHTML=`
+    <div class="nw">${nailSVG({shape:'almond',color:c.hex,finish:c.finish,tip:c.tip,finger:true,trim:true})}</div>
+    <div class="pinfo">
+      <div class="pl">Nail Preview</div>
+      <h3>${c.name}</h3>
+      <div class="meta">${c.hex.toUpperCase()} · ${c.mood.split('.')[0]}</div>
+      <span class="fin"><i></i>${FINISH[c.finish]} 추천</span>
+    </div>`;
+}
+function selectSeason(k,fromPhoto){
+  state.season=k;
+  const s=SEASONS[k];
+  state.preview=s.colors[0];
+  renderSeasons(); renderPersonal();
+}
+
+/* photo analysis */
+function rgbToLab(r,g,b){
+  const f=(v)=>{v/=255;return v>0.04045?Math.pow((v+0.055)/1.055,2.4):v/12.92;};
+  const R=f(r),G=f(g),B=f(b);
+  let X=(R*0.4124+G*0.3576+B*0.1805)/0.95047;
+  let Y=(R*0.2126+G*0.7152+B*0.0722);
+  let Z=(R*0.0193+G*0.1192+B*0.9505)/1.08883;
+  const k=(t)=>t>0.008856?Math.cbrt(t):(7.787*t+16/116);
+  X=k(X);Y=k(Y);Z=k(Z);
+  return [116*Y-16, 500*(X-Y), 200*(Y-Z)];
+}
+function analyzePixels(img){
+  const cv=document.createElement('canvas'); cv.width=cv.height=96;
+  const ctx=cv.getContext('2d',{willReadFrequently:true});
+  const ar=img.width/img.height;
+  let sw=img.width, sh=img.height, sx=0, sy=0;
+  if(ar>1){ sw=img.height; sx=(img.width-img.height)/2; } else { sh=img.width; sy=(img.height-img.width)/2; }
+  ctx.drawImage(img,sx,sy,sw,sh,0,0,96,96);
+  let d;
+  try{ d=ctx.getImageData(0,0,96,96).data; }catch(e){ return null; }
+  let n=0,R=0,G=0,B=0;
+  for(let i=0;i<d.length;i+=4){
+    const r=d[i],g=d[i+1],b=d[i+2];
+    const mx=Math.max(r,g,b), mn=Math.min(r,g,b), lum=(r+g+b)/3;
+    if(lum>246||lum<26) continue;           // blown out / shadow
+    if(mx-mn<9) continue;                   // grey background
+    if(b>r+18) continue;                    // cool background
+    n++;R+=r;G+=g;B+=b;
+  }
+  if(n<400) return null;
+  return rgbToLab(R/n,G/n,B/n);
+}
+let analyzing=false;
+function runAnalysis(img){
+  const lab=analyzePixels(img);
+  $('#pcStatus').classList.add('is-on');
+  $('#captureFrame').classList.add('is-scanning');
+  $('#pcStatusText').innerHTML='피부 톤 읽는 중';
+  const bar=$('#pcBar'); bar.style.width='0%';
+  requestAnimationFrame(()=>{bar.style.width='72%';});
+  setTimeout(()=>{
+    bar.style.width='100%';
+    let season, note;
+    if(lab){
+      const [L,a,b]=lab;
+      const warmth=b-0.55*a;
+      const warm=warmth>8.2;
+      season=warm?(L>63?'spring':'autumn'):(L>63?'summer':'winter');
+      note=`L ${L.toFixed(0)} · b* ${b.toFixed(1)}`;
+    }else{
+      season='autumn'; note='조명이 어두워 기본 톤으로 안내했어요';
+    }
+    $('#pcStatusText').innerHTML=`분석 완료 <b>· ${note}</b>`;
+    $('#captureFrame').classList.remove('is-scanning');
+    selectSeason(season,true);
+    const s=SEASONS[season];
+    $('#pcResult').querySelector('.alias').textContent=`${s.latin} · Photo Tone`;
+    analyzing=false;
+  },1250);
+}
+function handleFile(file){
+  if(!file||!file.type.startsWith('image/')) return;
+  analyzing=true;
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>{
+    const frame=$('#captureFrame');
+    frame.innerHTML=`<div class="scan"></div><img alt="손등 사진" src="${url}">`;
+    frame.classList.add('has-photo');
+    runAnalysis(img);
+  };
+  img.onerror=()=>{ analyzing=false; };
+  img.src=url;
+}
+
+/* ─────────────── screen: tarot ─────────────── */
+const TAROT=[
+ {name:'달',latin:'The Moon',icon:'crescent',kw:'직관 · 흐림',color:'milky-mauve',meaning:'보이지 않는 것을 느끼는 밤이에요. 서두르지 말고 마음이 가는 쪽을 따라가 보세요.'},
+ {name:'별',latin:'The Star',icon:'star',kw:'회복 · 희망',color:'champagne-glitter',meaning:'지난 며칠의 피로가 풀리는 카드예요. 손끝에 빛을 얹으면 기분이 먼저 밝아져요.'},
+ {name:'태양',latin:'The Sun',icon:'sun',kw:'확신 · 활력',color:'antique-gold',meaning:'오늘은 밀어붙여도 좋은 날이에요. 따뜻한 금빛이 결정을 도와줘요.'},
+ {name:'여사제',latin:'The High Priestess',icon:'veil',kw:'침묵 · 통찰',color:'stone-grey',meaning:'말보다 관찰이 필요한 날이에요. 무채색으로 정리하면 마음이 조용해져요.'},
+ {name:'황후',latin:'The Empress',icon:'bloom',kw:'풍요 · 돌봄',color:'champagne-cateye',meaning:'나를 가꾸는 데 쓰는 시간이 아깝지 않은 날이에요. 손끝부터 천천히 챙겨 보세요.'},
+ {name:'연인',latin:'The Lovers',icon:'rings',kw:'선택 · 관계',color:'frost-rose',meaning:'마음이 두 갈래로 갈라질 때예요. 부드러운 로즈 톤이 답을 정리해 줘요.'},
+ {name:'힘',latin:'Strength',icon:'flame',kw:'인내 · 온기',color:'burgundy-syrup',meaning:'세게 밀지 않아도 이기는 날이에요. 깊은 버건디가 중심을 잡아 줘요.'},
+ {name:'바퀴',latin:'The Wheel',icon:'wheel',kw:'전환 · 타이밍',color:'silver-cateye',meaning:'흐름이 바뀌는 지점이에요. 차가운 은빛으로 리듬을 정리해 보세요.'},
+ {name:'은둔자',latin:'The Hermit',icon:'lantern',kw:'정리 · 거리두기',color:'oat-nude',meaning:'사람보다 나를 먼저 챙기는 날이에요. 담백한 누드가 잘 맞아요.'},
+ {name:'세상',latin:'The World',icon:'crown',kw:'완성 · 마무리',color:'deep-plum',meaning:'하나가 끝나고 다음이 열려요. 깊은 플럼으로 끝을 매듭지어 보세요.'},
+ {name:'황제',latin:'The Emperor',icon:'tower',kw:'질서 · 기준',color:'stone-grey',meaning:'오늘은 정한 대로 가는 게 좋아요. 단단한 스톤 톤이 그 기준을 지켜 줘요.'},
+ {name:'절제',latin:'Temperance',icon:'cup',kw:'균형 · 조율',color:'peach-nude',meaning:'두 가지를 섞을 때 가장 좋은 날이에요. 시럽 한 겹처럼 가볍게 얹어 보세요.'}
+];
+const CARD_ART={
+ crescent:'<path d="M27 8a12 12 0 1 0 0 24 13 13 0 0 1 0-24z"/><circle cx="15" cy="12" r=".8" fill="currentColor" stroke="none"/><circle cx="12" cy="21" r=".6" fill="currentColor" stroke="none"/>',
+ star:'<path d="M20 6l2.6 7.4L30 16l-7.4 2.6L20 26l-2.6-7.4L10 16l7.4-2.6z"/><path d="M20 28v4"/>',
+ sun:'<circle cx="20" cy="20" r="6.5"/><path d="M20 5v3M20 32v3M5 20h3M32 20h3M9.4 9.4l2.1 2.1M28.5 28.5l2.1 2.1M30.6 9.4l-2.1 2.1M11.5 28.5l-2.1 2.1"/>',
+ veil:'<path d="M12 33V12l3-5 5 5v21M23 33V17l5-5 3 5v16"/><path d="M10 33h24"/>',
+ bloom:'<circle cx="20" cy="20" r="3.4"/><path d="M20 16.6c0-4 2-6.2 4.4-5.6 2 .5 2.2 3.6-.8 5.6M23.4 20c4 0 6.2 2 5.6 4.4-.5 2-3.6 2.2-5.6-.8M20 23.4c0 4-2 6.2-4.4 5.6-2-.5-2.2-3.6.8-5.6M16.6 20c-4 0-6.2-2-5.6-4.4.5-2 3.6-2.2 5.6.8"/>',
+ rings:'<circle cx="16" cy="21" r="6.4"/><circle cx="24" cy="21" r="6.4"/>',
+ flame:'<path d="M20 6c3 5 1.6 7 4 9.4 1.8 1.9 3 3.6 3 6.1 0 4.6-3.4 7.5-7 7.5s-7-2.9-7-7.5c0-3 1.2-4.4 3-6.6 1.6-1.9 3-4.6 4-8.9z"/>',
+ wheel:'<circle cx="20" cy="20" r="11"/><circle cx="20" cy="20" r="3.6"/><path d="M20 9v5.4M20 25.6V31M9 20h5.4M25.6 20H31M12.2 12.2l3.8 3.8M24 24l3.8 3.8M27.8 12.2L24 16M16 24l-3.8 3.8"/>',
+ lantern:'<path d="M16 8h8M18 8V6h4v2M15 12h10v12H15zM13 24h14M17 28h6M20 29v4"/><path d="M20 16a2.4 2.4 0 0 0 0 4.8"/>',
+ crown:'<path d="M9 26l-1.4-11 6.7 5 5.7-8 5.7 8 6.7-5L30.6 26z"/><path d="M9 26h22M9 30h22"/>',
+ tower:'<path d="M14 33V13h12v20M12 13l2-3 3 3 3-5 3 5 3-3 2 3M17 18h2M21 18h2M17 23h2M21 23h2M17 28h2M21 28h2"/>',
+ cup:'<path d="M12 10h16c0 6-3.4 9.6-8 9.6S12 16 12 10zM20 19.6V27M15 30h10M16 27h8"/>'
+};
+let _seed=(Date.now()^(Math.floor(performance.now()*1000)))&0x7fffffff;
+function randInt(n){ _seed=(_seed*1103515245+12345)&0x7fffffff; return Math.floor(_seed/0x7fffffff*n); }
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=randInt(i+1);[a[i],a[j]]=[a[j],a[i]];} return a; }
+function drawTarot(){
+  state.tarot=shuffle(TAROT).slice(0,3);
+  state.flipped=0;
+  $('#tarotReading').classList.remove('is-on');
+  $('#tarotReading').innerHTML='';
+  const deck=$('#tarotDeck');
+  deck.innerHTML=state.tarot.map((c,i)=>`
+    <button class="tcard dealt" data-card="${i}" style="animation-delay:${i*90}ms" aria-label="카드 ${i+1} 뒤집기">
+      <span class="hint-tap">TAP</span>
+      <span class="inner">
+        <span class="face back">
+          <svg class="glyph" viewBox="0 0 40 40">${CARD_ART.star}</svg>
+        </span>
+        <span class="face front">
+          <span class="num">${['I','II','III'][i]}</span>
+          <svg class="art" viewBox="0 0 40 40">${CARD_ART[c.icon]}</svg>
+          <span class="nm">${c.name}</span>
+          <span class="kw">${c.kw}</span>
+          <span class="swatch" style="background:${swatchBg(byId(c.color))}"></span>
+          <span class="sign">JINJEONG</span>
+        </span>
+      </span>
+    </button>`).join('');
+  deck.querySelectorAll('.tcard').forEach(card=>{
+    card.addEventListener('click',()=>flipCard(card));
+  });
+}
+function flipCard(card){
+  if(card.classList.contains('is-flipped')) return;
+  card.classList.add('is-flipped');
+  state.flipped++;
+  const i=Number(card.dataset.card);
+  const c=state.tarot[i];
+  const col=byId(c.color);
+  const labels=['지금 마음','흐르는 기운','오늘의 컬러'];
+  const reading=$('#tarotReading');
+  reading.classList.add('is-on');
+  reading.insertAdjacentHTML('beforeend',`
+    <div class="lin">
+      <div class="tk"><span>${labels[i]}</span><b><em style="font-style:normal;color:var(--muted-2);font-size:9px;margin-right:3px">0${i+1}</em>${c.name}</b></div>
+      <div class="tc"><em>${c.kw}</em><br>${c.meaning}</div>
+    </div>`);
+  if(state.flipped===3){
+    const main=byId(state.tarot[2].color);
+    reading.insertAdjacentHTML('beforeend',`
+      <div class="lucky">
+        <div class="lk">Today's Lucky Color</div>
+        <h3>${main.name}</h3>
+        <p>${main.mood.split('. ')[0].replace(/\.$/,'')}.</p>
+        <div class="lsw">
+          ${state.tarot.map(t=>{const cc=byId(t.color);return `<button data-color="${cc.id}" aria-label="${cc.name}" style="background:${swatchBg(cc)}"></button>`;}).join('')}
+        </div>
+      </div>
+      <p class="hint mt14" style="text-align:center">세 장의 색 중 오늘은 <b>${main.name}</b>을 포인트로. 나머지 두 색은 다른 손가락에 살짝 얹어 보세요.</p>`);
+    setTimeout(()=>{ reading.scrollIntoView({behavior:'smooth',block:'center'}); },260);
+  }
+}
+
+/* ─────────────── screen: manse ─────────────── */
+const STEMS=['갑','을','병','정','무','기','경','신','임','계'];
+const STEM_H=['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const BRANCHES=['자','축','인','묘','진','사','오','미','신','유','술','해'];
+const BRANCH_H=['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const STEM_EL=[0,0,1,1,2,2,3,3,4,4];      // 목 목 화 화 토 토 금 금 수 수
+const BRANCH_EL=[4,2,0,0,2,1,1,2,3,3,2,4];
+const EL_KEYS=['wood','fire','earth','metal','water'];
+const ELEMENTS={
+ wood:{name:'목',h:'木',han:'나무',color:'#7C8B63',
+   adv:'나무의 기운은 시작하는 힘과 유연함을 뜻해요. 손끝에 세이지나 모스 그린을 얹으면 마음이 한결 가벼워져요.',
+   colors:['pale-sage','moss-green']},
+ fire:{name:'화',h:'火',han:'불',color:'#A5464F',
+   adv:'불의 기운은 표현과 열정을 뜻해요. 체리 모브나 버건디 시럽처럼 붉은 온도를 한 손가락에만 얹어 보세요.',
+   colors:['cherry-mauve','burgundy-syrup']},
+ earth:{name:'토',h:'土',han:'흙',color:'#BE9260',
+   adv:'흙의 기운은 중심과 안정을 뜻해요. 오트밀 누드나 테라코타 같은 따뜻한 흙빛이 손을 편안하게 해줘요.',
+   colors:['oat-nude','terracotta']},
+ metal:{name:'금',h:'金',han:'쇠',color:'#C3AE85',
+   adv:'쇠의 기운은 결단과 정리를 뜻해요. 샴페인 캣아이의 금속 광택이 그 기준을 손끝에 세워 줘요.',
+   colors:['champagne-cateye','silver-cateye']},
+ water:{name:'수',h:'水',han:'물',color:'#4F6579',
+   adv:'물의 기운은 흐름과 지혜를 뜻해요. 딥 네이비나 스톤 그레이처럼 깊고 차분한 색이 부족한 물을 채워요.',
+   colors:['deep-navy','stone-grey']}
+};
+const DAY_MASTER=['곧은 나무처럼 뻗어 나가는 사람','덩굴처럼 유연하게 감아 오르는 사람','한낮의 해처럼 환하게 비추는 사람','촛불처럼 다정하게 스며드는 사람','큰 산처럼 든든하게 버티는 사람','기름진 흙처럼 품이 넓은 사람','벼린 칼처럼 결단이 빠른 사람','보석처럼 섬세하게 빛나는 사람','큰 강처럼 막힘없이 흐르는 사람','이슬비처럼 조용히 스며드는 사람'];
+
+function jdn(y,m,d){
+  if(m<=2){ y-=1; m+=12; }
+  const A=Math.floor(y/100), B=2-A+Math.floor(A/4);
+  return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524;
+}
+const SOLAR_TERMS=[[1,6,1],[2,4,2],[3,6,3],[4,5,4],[5,6,5],[6,6,6],[7,7,7],[8,8,8],[9,8,9],[10,8,10],[11,7,11],[12,7,0]];
+function monthBranchIndex(m,d){
+  let idx=0; // 子 from Dec 7 of previous year
+  for(const [tm,td,br] of SOLAR_TERMS){
+    if(m>tm || (m===tm && d>=td)) idx=br;
+  }
+  return idx;
+}
+function hourBranch(h){ return Math.floor(((h+1)%24)/2)%12; }
+
+function calcSaju(dateStr, hourStr){
+  const [y,m,d]=dateStr.split('-').map(Number);
+  const hour = hourStr==='' ? null : Number(hourStr);
+  // year pillar: changes at 입춘 (approx Feb 4)
+  let sy=y;
+  if(m<2 || (m===2 && d<4)) sy=y-1;
+  const yStem=((sy-4)%10+10)%10, yBranch=((sy-4)%12+12)%12;
+  // month pillar
+  const mb=monthBranchIndex(m,d);
+  const mSeq=((mb-2)%12+12)%12;
+  const mStem=((yStem*2+2+mSeq)%10+10)%10;
+  // day pillar (JDN based; 2000-01-01 = 무오)
+  let base=jdn(y,m,d);
+  if(hour!==null && hour>=23) base+=1;      // 야자시
+  const dayIdx=((base-11)%60+60)%60;
+  const dStem=dayIdx%10, dBranch=dayIdx%12;
+  let hStem=null,hBr=null;
+  if(hour!==null){
+    hBr=hourBranch(hour);
+    hStem=((dStem%5)*2+hBr)%10;
+  }
+  const pillars=[
+    {label:'년주',stem:yStem,branch:yBranch,empty:false},
+    {label:'월주',stem:mStem,branch:mb,empty:false},
+    {label:'일주',stem:dStem,branch:dBranch,empty:false},
+    {label:'시주',stem:hStem,branch:hBr,empty:hour===null}
+  ];
+  const counts={wood:0,fire:0,earth:0,metal:0,water:0};
+  pillars.forEach(p=>{
+    if(p.empty) return;
+    counts[EL_KEYS[STEM_EL[p.stem]]]++;
+    counts[EL_KEYS[BRANCH_EL[p.branch]]]++;
+  });
+  return {pillars,counts,dStem,sy,y,m,d,hour,
+    zodiac:['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'][yBranch]};
+}
+
+function renderSaju(res,gender){
+  const {pillars,counts,dStem,zodiac}=res;
+  const total=Object.values(counts).reduce((a,b)=>a+b,0)||1;
+  const min=Math.min(...EL_KEYS.map(k=>counts[k]));
+  const max=Math.max(...EL_KEYS.map(k=>counts[k]));
+  const lacks=EL_KEYS.filter(k=>counts[k]===min);
+  const strong=EL_KEYS.filter(k=>counts[k]===max);
+  const primary=ELEMENTS[lacks[0]];
+  const recColors=Array.from(new Set(lacks.flatMap(k=>ELEMENTS[k].colors))).slice(0,3);
+
+  const pillarHTML=pillars.map(p=>{
+    if(p.empty) return `<div class="pillar is-empty"><div class="pl">${p.label}</div><div class="ch">—<br>—</div><div class="han">모름</div></div>`;
+    const se=EL_KEYS[STEM_EL[p.stem]], be=EL_KEYS[BRANCH_EL[p.branch]];
+    return `<div class="pillar">
+      <div class="pl">${p.label}</div>
+      <div class="ch">${STEMS[p.stem]}<br>${BRANCHES[p.branch]}</div>
+      <div class="han">${STEM_H[p.stem]}${BRANCH_H[p.branch]}</div>
+      <div class="el-tag">${ELEMENTS[se].name}·${ELEMENTS[be].name}</div>
+    </div>`;
+  }).join('');
+
+  const bars=EL_KEYS.map(k=>{
+    const c=counts[k], pct=Math.round(c/total*100);
+    return `<div class="el-row ${lacks.includes(k)?'is-low':''}">
+      <span class="en">${ELEMENTS[k].name}</span>
+      <span class="eb"><i style="width:${Math.max(pct,c?6:0)}%;background:${ELEMENTS[k].color}"></i></span>
+      <span class="ec">${c}</span>
+    </div>`;
+  }).join('');
+
+  $('#sajuResult').innerHTML=`
+    <div class="card pillars">${pillarHTML}</div>
+    <div class="card ilgan">
+      <div class="ring">${STEMS[dStem]}</div>
+      <div class="it">
+        <div class="l">Day Master · 일간</div>
+        <h4>${STEMS[dStem]}${STEM_H[dStem]} · ${ELEMENTS[EL_KEYS[STEM_EL[dStem]]].han}</h4>
+        <p>${DAY_MASTER[dStem]}. ${zodiac}띠, ${gender==='m'?'남성':gender==='f'?'여성':'성별 미입력'} · 양력 ${res.y}.${String(res.m).padStart(2,'0')}.${String(res.d).padStart(2,'0')}${res.hour===null?' · 시간 모름':''}</p>
+      </div>
+    </div>
+    <div class="card elements">
+      <div class="section-head" style="margin:0 0 10px"><h2 class="section-title" style="font-size:13px">오행 분포</h2><span class="section-note">${total}글자</span></div>
+      ${bars}
+    </div>
+    <div class="card balance" style="--bcol:${primary.color}33">
+      <div class="bk">Balance Color</div>
+      <h3>부족한 <b>${lacks.map(k=>ELEMENTS[k].name+'('+ELEMENTS[k].h+')').join(' · ')}</b> 기운</h3>
+      <p>${lacks.map(k=>ELEMENTS[k].adv).join(' ')}${strong.length&&counts[strong[0]]>=3?` 이미 ${ELEMENTS[strong[0]].name}(${ELEMENTS[strong[0]].h}) 기운이 ${counts[strong[0]]}개로 강하니, 그 색은 한 손가락에만 포인트로 써 주세요.`:''}</p>
+      <div class="rec">
+        ${recColors.map(id=>{const c=byId(id);return `<button data-color="${c.id}"><i style="background:${swatchBg(c)}"></i><span>${c.name}</span></button>`;}).join('')}
+      </div>
+    </div>`;
+  $('#sajuResult').classList.add('is-on');
+  setTimeout(()=>{ $('#sajuResult').scrollIntoView({behavior:'smooth',block:'start'}); },120);
+}
+
+/* ─────────────── screen: library ─────────────── */
+function renderFilters(){
+  const items=[['all','전체'],...Object.entries(FINISH)];
+  $('#libFilters').innerHTML=items.map(([k,v])=>`<button class="chip ${state.filter===k?'is-active':''}" data-filter="${k}">${v}</button>`).join('');
+}
+function renderLibrary(){
+  const list=state.filter==='all'?COLORS:COLORS.filter(c=>c.finish===state.filter);
+  $('#libGrid').innerHTML=list.map(c=>`
+    <button class="lcard" data-color="${c.id}">
+      <span class="sw" style="background:${swatchBg(c)}">
+        <span class="nailsm">${nailSVG({shape:'almond',ghost:true})}</span>
+      </span>
+      <span class="lmeta">
+        <h4>${c.name}</h4>
+        <span class="lrow"><span class="hex">${c.hex.toUpperCase()}</span><span class="fin">${FINISH[c.finish]}</span></span>
+      </span>
+    </button>`).join('');
+  $('#libEmpty').hidden=list.length>0;
+}
+const SHAPES=[
+ {id:'round',name:'라운드',en:'Round',desc:'끝을 동글게 다듬은 가장 기본 쉐입. 손톱판이 넓거나 손가락이 짧아 보일 때 부담이 없어요.',best:'짧은 손가락 · 넓은 손톱판',care:5,art:'프렌치 · 시럽 · 원컬러',tip:'손끝보다 1~2mm만 남기면 가장 깔끔해요.'},
+ {id:'oval',name:'오벌',en:'Oval',desc:'라운드보다 길게 뽑은 타원형. 손가락을 부드럽게 길어 보이게 하고, 어떤 아트도 무리 없이 받아요.',best:'보통 길이의 손가락 · 부드러운 손',care:4,art:'시럽 · 글리터 · 프렌치',tip:'길이를 조금만 더하면 손이 한층 길어 보여요.'},
+ {id:'almond',name:'아몬드',en:'Almond',desc:'끝을 살짝 뾰족하게 다듬은 우아한 쉐입. 손가락이 길고 가늘어 보이는 대표적인 모양이에요.',best:'긴 손가락 · 좁은 손톱판',care:3,art:'캣아이 · 시럽 · 스톤',tip:'가장자리를 얇게 깎으면 끝이 잘 부러지니 두께를 남겨 주세요.'},
+ {id:'square',name:'스퀘어',en:'Square',desc:'끝을 일자로 자른 단정한 쉐입. 손톱판이 단단하고 손가락에 힘이 있어 보여요.',best:'단단한 손톱 · 넓은 손톱판',care:5,art:'원컬러 · 프렌치 · 매트',tip:'모서리를 살짝만 둥글게 하면 걸림이 줄어요.'},
+ {id:'squoval',name:'스쿼오벌',en:'Squoval',desc:'스퀘어에 라운드를 더한 절충형. 단정함과 유지력을 함께 가져가고 싶을 때 가장 무난해요.',best:'거의 모든 손 · 처음 하는 분',care:5,art:'프렌치 · 시럽 · 데일리',tip:'진정네일에서 가장 많이 추천하는 기본 쉐입이에요.'},
+ {id:'coffin',name:'코핀 · 발레리나',en:'Coffin',desc:'길게 뽑고 끝을 좁게 자른 쉐입. 손이 화려해 보이지만 길이가 필요해 관리가 중요해요.',best:'긴 손가락 · 튼튼한 손톱',care:2,art:'캣아이 · 스톤 · 아트',tip:'길이를 유지하려면 3주 안에 리페어를 받는 게 좋아요.'},
+ {id:'stiletto',name:'스틸레토',en:'Stiletto',desc:'가장 길고 날카로운 쉐입. 무대나 촬영용으로 강하고, 일상에서는 부딪힘에 약해요.',best:'긴 손가락 · 이벤트용',care:1,art:'풀컬러 · 메탈 · 아트',tip:'짧게 유지하고 싶다면 아몬드로 대신하는 걸 추천해요.'}
+];
+function stars(n){ return '★'.repeat(n)+'☆'.repeat(5-n); }
+function renderShapes(){
+  $('#shapeRow').innerHTML=SHAPES.map(s=>`
+    <button class="shape ${state.shape===s.id?'is-active':''}" data-shape="${s.id}">
+      ${nailSVG({shape:s.id,color:'#C9A265',finish:'solid',finger:false,crop:true})}
+      <span>${s.name.split(' · ')[0]}</span>
+    </button>`).join('');
+  const s=SHAPES.find(x=>x.id===state.shape);
+  const c=byId(state.preview);
+  $('#shapeDetail').innerHTML=`
+    <div class="big">${nailSVG({shape:s.id,color:c.hex,finish:c.finish,tip:c.tip,finger:true,trim:true})}</div>
+    <div class="sinfo">
+      <h3>${s.name}</h3>
+      <div class="sub">${s.en}</div>
+      <p class="desc">${s.desc}</p>
+      <div class="spec">
+        <div><dt>추천 손</dt><dd>${s.best}</dd></div>
+        <div><dt>유지력</dt><dd><span class="stars">${stars(s.care)}</span></dd></div>
+        <div><dt>추천 아트</dt><dd>${s.art}</dd></div>
+      </div>
+      <p class="hint" style="margin:10px 0 0;padding-top:9px;border-top:1px solid var(--line-soft)">TIP · ${s.tip}</p>
+    </div>`;
+}
+
+/* ─────────────── color sheet ─────────────── */
+function openSheet(c){
+  const seasonsTxt=c.seasons.map(k=>SEASONS[k].name).join(' · ');
+  $('#sheetBody').innerHTML=`
+    <div class="sheet-top">
+      <div class="sw" style="background:${swatchBg(c)}"></div>
+      <div class="st">
+        <div class="l">${FINISH[c.finish]} · Gel Color</div>
+        <h3>${c.name}</h3>
+        <div class="hex">${c.hex.toUpperCase()}</div>
+        <div class="seasons-tags"><span>${seasonsTxt} 추천</span></div>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <div class="nw">${nailSVG({shape:'almond',color:c.hex,finish:c.finish,tip:c.tip,finger:true,trim:true})}</div>
+      <div class="bt">
+        <div class="lab">Mood</div>
+        <p>${c.mood}</p>
+      </div>
+    </div>
+    <button class="cta cta--burgundy" data-action="use-color" data-color="${c.id}">내 추천 컬러로 담기 <span class="arw"><svg><use href="#i-arrow"/></svg></span></button>`;
+  const sh=$('#sheet'); sh.classList.add('is-open'); sh.setAttribute('aria-hidden','false');
+}
+function closeSheet(){ const sh=$('#sheet'); sh.classList.remove('is-open'); sh.setAttribute('aria-hidden','true'); }
+
+/* ─────────────── events ─────────────── */
+document.addEventListener('click',(e)=>{
+  const goBtn=e.target.closest('[data-go]');
+  if(goBtn){
+    if(goBtn.dataset.shape){ go('library'); state.shape='squoval'; renderShapes();
+      setTimeout(()=>{ const s=$('#shapeSection'); if(s) main.scrollTo({top:s.offsetTop-14,behavior:'smooth'}); },60); return; }
+    go(goBtn.dataset.go); return;
+  }
+  if(e.target.closest('[data-close]')){ closeSheet(); return; }
+  const colorBtn=e.target.closest('[data-color]');
+  if(colorBtn){
+    const c=byId(colorBtn.dataset.color);
+    if(!c) return;
+    if(colorBtn.dataset.act==='preview'){ state.preview=c.id; renderPreview();
+      renderPersonal(); return; }
+    if(colorBtn.dataset.action==='use-color'){
+      state.preview=c.id; state.season=c.seasons[0]; renderPersonal(); closeSheet(); go('color');
+      setTimeout(()=>{ const p=$('#pcPreview'); if(p) main.scrollTo({top:p.offsetTop-120,behavior:'smooth'}); },80);
+      return;
+    }
+    openSheet(c); return;
+  }
+  const seasonBtn=e.target.closest('[data-season]');
+  if(seasonBtn){ selectSeason(seasonBtn.dataset.season); return; }
+  const subBtn=e.target.closest('[data-panel]');
+  if(subBtn){
+    $$('.subtab').forEach(b=>{const on=b.dataset.panel===subBtn.dataset.panel;b.classList.toggle('is-active',on);b.setAttribute('aria-selected',on);});
+    $$('.panel').forEach(p=>p.classList.toggle('is-active',p.id==='panel-'+subBtn.dataset.panel));
+    return;
+  }
+  const filtBtn=e.target.closest('[data-filter]');
+  if(filtBtn){ state.filter=filtBtn.dataset.filter; renderFilters(); renderLibrary(); return; }
+  const shapeBtn=e.target.closest('[data-shape]');
+  if(shapeBtn){ state.shape=shapeBtn.dataset.shape; renderShapes(); return; }
+  const presetBtn=e.target.closest('[data-preset]');
+  if(presetBtn){
+    const k=presetBtn.dataset.preset;
+    $$('.preset').forEach(p=>p.classList.remove('is-on'));
+    presetBtn.classList.add('is-on');
+    $('#pcStatus').classList.add('is-on');
+    $('#pcStatusText').innerHTML='샘플 톤 분석 중';
+    const bar=$('#pcBar'); bar.style.width='0%';
+    requestAnimationFrame(()=>{bar.style.width='78%';});
+    setTimeout(()=>{
+      bar.style.width='100%';
+      $('#pcStatusText').innerHTML=`분석 완료 <b>· 샘플 ${SEASONS[k].name}</b>`;
+      selectSeason(k,false);
+    },900);
+    return;
+  }
+  if(e.target.closest('#tarotReset')){ drawTarot(); return; }
+});
+
+/* file inputs */
+['cameraInput','galleryInput'].forEach(id=>{
+  const input=$('#'+id);
+  input.addEventListener('change',()=>{ if(input.files&&input.files[0]) handleFile(input.files[0]); input.value=''; });
+});
+
+/* gender seg */
+$('#genderSeg').addEventListener('click',(e)=>{
+  const b=e.target.closest('[data-g]'); if(!b) return;
+  $$('#genderSeg button').forEach(x=>x.classList.toggle('is-active',x===b));
+});
+
+/* time options */
+(function(){
+  const sel=$('#birthTime');
+  for(let h=0;h<24;h++){
+    const label=`${String(h).padStart(2,'0')}:00 ~ ${String((h+2)%24).padStart(2,'0')}:00 (${BRANCHES[hourBranch(h)]}시)`;
+    const o=document.createElement('option'); o.value=String(h); o.textContent=label; sel.appendChild(o);
+  }
+})();
+
+/* saju submit */
+$('#sajuForm').addEventListener('submit',(e)=>{
+  e.preventDefault();
+  const date=$('#birthDate').value;
+  if(!date){ const inp=$('#birthDate'); inp.focus();
+    inp.style.borderColor='rgba(165,70,79,.7)'; setTimeout(()=>inp.style.borderColor='',1600); return; }
+  const g=($('#genderSeg .is-active')||{}).dataset?$('#genderSeg .is-active').dataset.g:'n';
+  const res=calcSaju(date,$('#birthTime').value);
+  renderSaju(res,g);
+});
+
+/* boot */
+renderHome();
+
+renderFilters();
+renderLibrary();
+renderShapes();
+selectSeason(state.season);
+drawTarot();
+
+/* expose for automated checks */
+window.__jj={state,go,analyzePixels,calcSaju,byId};
+})();
+</script>
+<script>
+/* PWA: 서비스워커 등록 — 홈 화면 앱 설치와 오프라인 실행을 담당합니다.
+   index.html을 file:// 로 바로 열면 서비스워커를 쓸 수 없으므로 건너뜁니다. */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+      console.warn('[PWA] 서비스워커 등록 실패', err);
+    });
+  });
+}
+</script>
+</body>
+</html>
